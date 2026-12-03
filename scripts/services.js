@@ -7,8 +7,9 @@ export function initServices() {
 
   const activate = (item) => {
     if (item.classList.contains('is-active')) return;
-    items.forEach((el) => el.classList.remove('is-active'));
+    items.forEach((el) => { el.classList.remove('is-active'); el.querySelector('button')?.setAttribute('aria-pressed', 'false'); });
     item.classList.add('is-active');
+    item.querySelector('button')?.setAttribute('aria-pressed', 'true');
 
     const src = item.dataset.image;
     if (!src || img.getAttribute('src') === src) return;
@@ -32,8 +33,6 @@ export function initServices() {
   items.forEach((item) => {
     const btn = item.querySelector('.service-btn');
     if (!btn) return;
-    btn.addEventListener('mouseenter', () => activate(item));
-    btn.addEventListener('focus', () => activate(item));
     btn.addEventListener('click', () => activate(item));
   });
 }

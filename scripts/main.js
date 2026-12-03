@@ -2,7 +2,7 @@ import { initReveal } from './reveal.js';
 import { initNav } from './nav.js';
 import { initWork } from './work.js';
 import { initServices } from './services.js';
-import { initStudio } from './studio.js?v=approach-motion7';
+import { initStudio } from './studio.js?v=atelier10';
 
 function initLenis(reduced) {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
