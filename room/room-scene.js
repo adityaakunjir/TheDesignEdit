@@ -6,8 +6,13 @@ export function startRoomScene(canvas) {
 
   const mobile = window.matchMedia('(max-width: 699px)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: mobile ? 'low-power' : 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.35));
+  // Every device renders the same room. Only cost knobs change: weak GPUs
+  // skip real-time shadows. Crucially, phones still render at retina density
+  // (up to 2x) with MSAA on, or the model looks upscaled and blurry.
+  const weak = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency || 8) <= 3;
+  const dprCap = weak ? 1.5 : mobile ? 2 : 1.75;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
   renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -55,7 +60,7 @@ export function startRoomScene(canvas) {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(4, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power * 0.91, power * 0.8), side: THREE.DoubleSide }));
     panel.position.set(x, y, z); panel.lookAt(0, 1, 0); envScene.add(panel);
   }
-  if (!mobile) {
+  {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const environment = pmrem.fromScene(envScene, 0.08, 0.1, 30);
     scene.environment = environment.texture;
@@ -68,7 +73,11 @@ export function startRoomScene(canvas) {
 
   // Load GLB while keeping the poster visible until the real room is ready
   const loader = new GLTFLoader();
-  loader.load(
+  // Keep angled surfaces (floor, rug, walls) crisp — vital at the wide mobile FOV.
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  // Flaky mobile links drop big requests; retry twice with backoff.
+  let attempts = 0;
+  const loadRoom = () => loader.load(
     'assets/room/the-design-edit-room-v2.glb',
     (gltf) => {
       // Hide FrontReturn so wide camera orbits inside the room are never occluded
@@ -77,7 +86,13 @@ export function startRoomScene(canvas) {
         if (obj.isMesh) {
           obj.castShadow = !/Wall|Ceiling|Floor|Reed|Cord|Leaf_branch/.test(obj.name);
           obj.receiveShadow = true;
-          if (obj.material) obj.material.envMapIntensity = 0.45;
+          const m = obj.material;
+          if (m) {
+            m.envMapIntensity = 0.45;
+            for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap]) {
+              if (t) { t.anisotropy = Math.min(8, maxAniso); t.needsUpdate = true; }
+            }
+          }
         }
       });
       roomGroup.add(gltf.scene);
@@ -87,9 +102,11 @@ export function startRoomScene(canvas) {
     },
     undefined,
     (err) => {
+      if (++attempts <= 2) return setTimeout(loadRoom, 1500 * attempts);
       console.warn('GLB room failed to load; keeping poster fallback', err);
     }
   );
+  loadRoom();
 
   // 4-chapter architectural camera path (Y-up Three.js coordinates)
   const keyframes = [
@@ -134,7 +151,7 @@ export function startRoomScene(canvas) {
   const onResize = () => {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.35));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -175,10 +192,6 @@ export function startRoomScene(canvas) {
   const loop = () => {
     rafId = 0;
     if (!inView || document.hidden) return;
-    if (mobile && performance.now() - lastFrame < 33) {
-      rafId = requestAnimationFrame(loop);
-      return;
-    }
     lastFrame = performance.now();
 
     // Smooth damped interpolation for both scroll dolly and pointer parallax

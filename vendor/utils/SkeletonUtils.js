@@ -7,7 +7,7 @@ import {
 	SkeletonHelper,
 	Vector3,
 	VectorKeyframeTrack
-} from 'three';
+} from '../three-shim.js';
 
 
 function retarget( target, source, options = {} ) {
