@@ -1,0 +1,31 @@
+/* Hallmark: atelier — The Design Edit monograph tokens */
+:root {
+  /* Colour — paper-dominant monograph with one oxblood accent (#5a0101 from logo) */
+  --paper: #f4f2ee;
+  --paper-2: #eceae5;
+  --ink: #16120f;
+  --ink-60: rgba(22, 18, 15, .68);
+  --ink-38: rgba(22, 18, 15, .42);
+  --ox: #5a0101;
+  --ox-ink: #f4f2ee;
+  --line: rgba(22, 18, 15, .14);
+  --line-strong: rgba(22, 18, 15, .26);
+  --night: #14100f;
+
+  /* Type */
+  --serif: 'Newsreader', 'Newsreader-fallback', Georgia, 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk', 'Hanken-fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-display: clamp(3.4rem, 8vw, 8.4rem);
+  --t-h2: clamp(2.6rem, 5.6vw, 6rem);
+  --t-h3: clamp(1.4rem, 2vw, 2rem);
+  --t-body: 1rem;
+  --t-label: .66rem;
+
+  /* Space */
+  --gut: clamp(20px, 3.2vw, 64px);
+  --bay: clamp(80px, 11vw, 170px);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .8s;
+}

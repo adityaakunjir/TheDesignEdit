@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Design Edit — Interior Design Studio, Pune</title>
+  <meta name="description" content="The Design Edit plans, visualises and executes considered residential and commercial interiors in Pune.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Design Edit — From Spaces to Homes, Beautifully Edited.">
+  <meta property="og:description" content="Interior design in Pune, from space planning and 3D visualisation to project execution.">
+  <meta property="og:image" content="assets/client/source/living-1600.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5a0101">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "InteriorDesigner",
+    "name": "The Design Edit",
+    "description": "Interior design studio in Pune offering space planning, 2D + 3D visualisation, material direction, and project execution.",
+    "founder": {
+      "@type": "Person",
+      "name": "Seema B. Jagtap",
+      "jobTitle": "Founder"
+    },
+    "telephone": "+91-98811-20622",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Mukund Nagar, Swargate",
+      "addressLocality": "Pune",
+      "addressRegion": "MH",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.instagram.com/the_design_edit.09"
+    ]
+  }
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/newsreader-300.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/client/room-poster.avif?v=20261203-detail2" imagesrcset="assets/client/room-poster-800.avif?v=20261203-detail2 800w, assets/client/room-poster.avif?v=20261203-detail2 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/sections/nav.css">
+  <link rel="stylesheet" href="styles/sections/hero.css?v=editorial3">
+  <link rel="stylesheet" href="styles/sections/statement.css">
+  <link rel="stylesheet" href="styles/sections/approach.css?v=editorial4">
+  <link rel="stylesheet" href="styles/sections/work.css">
+  <link rel="stylesheet" href="styles/sections/services.css">
+  <link rel="stylesheet" href="styles/sections/process.css">
+  <link rel="stylesheet" href="styles/sections/studio.css">
+  <link rel="stylesheet" href="styles/sections/contact.css">
+  <link rel="stylesheet" href="styles/refinement.css?v=approach-motion7">
+  <script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('js-safe'),2500)</script>
+  <script type="importmap">{"imports":{"three":"./vendor/three-shim.js"}}</script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="room/room-loader.js?v=perf1" defer></script>
+  <script type="module" src="scripts/main.js?v=approach-motion7"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="wordmark" href="#home" aria-label="The Design Edit home">
+      <img src="assets/brand/the-design-edit-logo-web.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="1200" height="408">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link-wipe" href="#work">Projects</a>
+      <a class="link-wipe" href="#services">Services</a>
+      <a class="link-wipe" href="#studio">Studio</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="pill" href="#contact">Begin a project</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#work">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#studio">Studio</a>
+    <a class="pill" href="#contact">Begin a project</a>
+  </div>
+
+  <main id="main">
+    <!-- 2. Room hero (the one dark moment) -->
+    <section class="room-hero" id="home" aria-label="Interactive interior room study">
+      <div class="room-sticky">
+        <picture>
+          <source type="image/avif" srcset="assets/client/room-poster-800.avif?v=20261203-detail2 800w, assets/client/room-poster.avif?v=20261203-detail2 1600w" sizes="100vw">
+          <img class="room-poster" src="assets/client/room-poster.webp?v=20261203-detail2" srcset="assets/client/room-poster-800.webp?v=20261203-detail2 800w, assets/client/room-poster.webp?v=20261203-detail2 1600w" sizes="100vw" alt="Warm architectural living room with oxblood seating, brass accents, and soft daylight" width="1600" height="1000" fetchpriority="high">
+        </picture>
+        <canvas class="room-canvas" id="roomCanvas" aria-hidden="true"></canvas>
+        <div class="room-scrim" aria-hidden="true"></div>
+        <div class="room-inner">
+          <div class="room-meta">
+            <span class="label">Interactive room study</span>
+            <span class="label">Pune, India</span>
+          </div>
+          <div class="room-chapters">
+            <article class="room-chapter is-active">
+              <span class="label">01 · Enter</span>
+              <h1>Made for<br><em>living well.</em></h1>
+              <p>Thoughtful interiors, shaped around your life.</p>
+            </article>
+            <article class="room-chapter">
+              <span class="label">02 · Material</span>
+              <h2>Considered<br><em>to the touch.</em></h2>
+              <p>Materials chosen for the way they feel, wear and belong.</p>
+            </article>
+            <article class="room-chapter">
+              <span class="label">03 · Light</span>
+              <h2>Let the<br><em>light in.</em></h2>
+              <p>Spaces that change beautifully from morning to evening.</p>
+            </article>
+            <article class="room-chapter">
+              <span class="label">04 · Complete</span>
+              <h2>Beautifully<br><em>yours.</em></h2>
+              <p>Every detail brought together to feel like home.</p>
+            </article>
+          </div>
+          <div class="room-meter">
+            <span class="room-meter-num">01</span>
+            <span class="room-meter-bar" aria-hidden="true"><i></i></span>
+            <span class="room-meter-hint">Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Statement -->
+    <section class="wrap bay statement" aria-labelledby="statement-label">
+      <span class="label" id="statement-label" data-reveal>Our belief</span>
+      <p class="statement-copy" data-reveal style="--i:1">A room is never simply decorated. It is <em>edited</em> around the way you move, gather, work and live.</p>
+      <div class="statement-stats">
+        <div class="statement-stat" data-reveal style="--i:1">
+          <strong>9 years</strong>
+          <span>Experience, as stated in the studio profile</span>
+        </div>
+        <div class="statement-stat" data-reveal style="--i:2">
+          <strong>One studio</strong>
+          <span>From planning to execution</span>
+        </div>
+        <div class="statement-stat" data-reveal style="--i:3">
+          <strong>Pune</strong>
+          <span>Residential and commercial</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Approach -->
+    <section class="wrap approach" id="approach" aria-labelledby="approach-label">
+      <div class="approach-sticky">
+        <div class="approach-steps">
+          <span class="label" id="approach-label">Our approach</span>
+          <h2 class="approach-heading">A thoughtful way<br>to <em>make a home.</em></h2>
+          <article class="approach-step">
+            <span class="label label--muted">01 · Observe</span>
+            <h3>It starts with you.</h3>
+            <p>Light, movement and everyday rituals become the foundation of the plan.</p>
+          </article>
+          <article class="approach-step">
+            <span class="label label--muted">02 · Compose</span>
+            <h3>Every detail in dialogue.</h3>
+            <p>Volume, material, furniture and light are resolved as one composition.</p>
+          </article>
+          <article class="approach-step">
+            <span class="label label--muted">03 · Complete</span>
+            <h3>From vision to life.</h3>
+            <p>One design vision guides detailing, coordination and final placement.</p>
+          </article>
+        </div>
+        <div class="approach-stage" data-reveal>
+          <div class="approach-stage-head"><span>THE DESIGN EDIT</span><span>DESIGN, WITH INTENTION</span></div>
+          <div class="approach-back">
+            <picture>
+
+              <img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 90vw, 42vw" alt="Layered luxury living interior" width="1600" height="900" loading="lazy">
+            </picture>
+          </div>
+          <div class="approach-caption"><span>Thoughtfully considered spaces</span><span>01 — 03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selected work -->
+    <section class="wrap bay work" id="work" aria-labelledby="work-heading">
+      <header class="work-head">
+        <div>
+          <span class="label" data-reveal>Selected work</span>
+          <h2 id="work-heading" data-reveal style="--i:1">Spaces with a<br>point of view.</h2>
+        </div>
+        <p data-reveal style="--i:2">A selection of interiors from the studio’s portfolio.</p>
+      </header>
+
+      <div class="work-grid">
+        <article class="figure-card work-wide" data-reveal>
+          <div class="figure-frame">
+            <picture>
+
+              <img src="assets/client/source/dining-1600.webp" srcset="assets/client/source/dining-800.webp 800w, assets/client/source/dining-1600.webp 1600w" sizes="(max-width:899px) 100vw, 92vw" alt="Dining room with coffered ceiling and timber detailing" width="1600" height="900" loading="lazy">
+            </picture>
+          </div>
+          <div class="figure-caption">
+            <h3>A room with rhythm</h3>
+            <span class="meta">Dining · Ceiling geometry · Timber</span>
+          </div>
+        </article>
+
+        <div class="work-pair">
+          <article class="figure-card" data-reveal>
+            <div class="figure-frame">
+              <picture>
+
+                <img src="assets/client/source/cafe-1600.webp" srcset="assets/client/source/cafe-800.webp 800w, assets/client/source/cafe-1600.webp 1600w" sizes="(max-width:899px) 100vw, 52vw" alt="Hospitality space with curved timber and woven lights" width="1600" height="900" loading="lazy">
+              </picture>
+            </div>
+            <div class="figure-caption">
+              <h3>A social interior</h3>
+              <span class="meta">Hospitality · Warm light · Curves</span>
+            </div>
+          </article>
+
+          <article class="figure-card work-offset" data-reveal style="--i:1">
+            <div class="figure-frame">
+              <picture>
+
+                <img src="assets/client/source/bedroom-1600.webp" srcset="assets/client/source/bedroom-800.webp 800w, assets/client/source/bedroom-1600.webp 1600w" sizes="(max-width:899px) 100vw, 36vw" alt="Bedroom interior from the studio portfolio" width="1600" height="900" loading="lazy">
+              </picture>
+            </div>
+            <div class="figure-caption">
+              <h3>Material calm</h3>
+              <span class="meta">Bedroom · Soft tones · Texture</span>
+            </div>
+          </article>
+        </div>
+
+        <article class="figure-card work-cinema" data-reveal>
+          <div class="figure-frame">
+            <picture>
+
+              <img src="assets/client/source/office-1600.webp" srcset="assets/client/source/office-800.webp 800w, assets/client/source/office-1600.webp 1600w" sizes="100vw" alt="Bedroom interior from the studio portfolio" width="1600" height="900" loading="lazy">
+            </picture>
+          </div>
+          <div class="figure-caption">
+            <h3>Room to unwind</h3>
+            <span class="meta">Bedroom · Light · Detail</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Services -->
+    <section class="wrap bay services" id="services" aria-labelledby="services-heading">
+      <div class="services-grid">
+        <figure class="services-visual" data-moment="picture-develops">
+          <img src="assets/client/source/scene-1-1600.webp" srcset="assets/client/source/scene-1-800.webp 800w, assets/client/source/scene-1-1600.webp 1600w" sizes="(max-width:899px) 100vw, 44vw" alt="Client-supplied interior visualisation" width="1600" height="900" loading="lazy" data-service-image>
+        </figure>
+        <div class="services-copy">
+          <span class="label" data-reveal>Services</span>
+          <h2 id="services-heading" data-reveal style="--i:1">One vision.<br>Every decision.</h2>
+          <p class="services-lead" data-reveal style="--i:2">The interior stays coherent because planning, visualisation, material direction and execution remain connected.</p>
+          <ol class="services-list">
+            <li class="service-item is-active" data-image="assets/client/source/scene-1-1600.webp">
+              <button class="service-btn" type="button">
+                <strong>Space planning</strong>
+                <span>Movement, proportion and furniture</span>
+              </button>
+            </li>
+            <li class="service-item" data-image="assets/client/source/dining-1600.webp">
+              <button class="service-btn" type="button">
+                <strong>2D + 3D visualisation</strong>
+                <span>See the room before execution</span>
+              </button>
+            </li>
+            <li class="service-item" data-image="assets/client/source/cafe-1600.webp">
+              <button class="service-btn" type="button">
+                <strong>Material direction</strong>
+                <span>Finishes, furniture and lighting</span>
+              </button>
+            </li>
+            <li class="service-item" data-image="assets/client/source/gym-1600.webp">
+              <button class="service-btn" type="button">
+                <strong>Project execution</strong>
+                <span>Coordination through final placement</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Process -->
+    <section class="bay process" id="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <header class="process-head">
+          <span class="label" data-reveal>Process</span>
+          <h2 id="process-heading" data-reveal style="--i:1">Clear from concept<br>to completion.</h2>
+        </header>
+        <div class="process-track">
+          <article class="process-step" data-reveal>
+            <span class="label">01 · Listen</span>
+            <p>Your routines, priorities and the realities of the site.</p>
+          </article>
+          <article class="process-step" data-reveal style="--i:1">
+            <span class="label">02 · Plan</span>
+            <p>Layouts that make movement and proportion feel natural.</p>
+          </article>
+          <article class="process-step" data-reveal style="--i:2">
+            <span class="label">03 · Visualise</span>
+            <p>Rendered views make materials and light tangible.</p>
+          </article>
+          <article class="process-step" data-reveal style="--i:3">
+            <span class="label">04 · Detail</span>
+            <p>Every junction and finish is resolved before execution.</p>
+          </article>
+          <article class="process-step" data-reveal style="--i:4">
+            <span class="label">05 · Place</span>
+            <p>The last object completes the original design intent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Studio -->
+    <section class="wrap bay studio" id="studio" aria-labelledby="studio-heading">
+      <div class="studio-grid">
+        <div class="studio-portrait" data-reveal>
+          <picture>
+
+            <img src="assets/client/source/founder-1600.webp" srcset="assets/client/source/founder-800.webp 800w, assets/client/source/founder-1600.webp 1600w" sizes="(max-width:899px) 100vw, 38vw" alt="Seema B. Jagtap, Founder of The Design Edit" width="1200" height="1500" loading="lazy" data-studio-img>
+          </picture>
+        </div>
+        <div class="studio-copy">
+          <span class="label" data-reveal>The studio</span>
+          <h2 id="studio-heading" data-reveal style="--i:1">Seema B.<br>Jagtap</h2>
+          <p class="studio-role" data-reveal style="--i:2">Founder</p>
+          <p class="studio-bio" data-reveal style="--i:3">The Design Edit is built on the belief that great spaces are thoughtfully curated, not simply decorated. From the first concept to the final detail, our end-to-end approach brings together design, materials, furniture, lighting and execution under one vision.</p>
+          <dl class="studio-meta" data-reveal style="--i:4">
+            <div>
+              <dt>Founder</dt>
+              <dd>Seema B. Jagtap</dd>
+            </div>
+            <div>
+              <dt>Practice</dt>
+              <dd>9 years in the studio profile</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Pune, India</dd>
+            </div>
+          </dl>
+          <blockquote class="studio-quote" data-reveal style="--i:5">
+            <p>“The entire process felt smooth and personal, and the final space is even better than we imagined.”</p>
+            <cite>Mr. Yogesh Bhosale · Client</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Contact (the one accent block) + Footer -->
+  <section class="contact-band" id="contact" aria-labelledby="contact-label">
+    <div class="wrap">
+      <span class="label" id="contact-label">Begin a project</span>
+      <div>
+        <a class="contact-cta" href="https://wa.me/919881120622" target="_blank" rel="noopener noreferrer">Let’s edit it together.</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="assets/brand/the-design-edit-logo-web.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="1200" height="408" loading="lazy">
+        </div>
+        <div class="footer-col">
+          <span class="label">Studio</span>
+          <p>Mukund Nagar, Swargate, Pune</p>
+          <a class="link-wipe" href="tel:+919881120622">+91 98811 20622</a>
+        </div>
+        <div class="footer-col">
+          <span class="label">Connect</span>
+          <a class="link-wipe" href="https://wa.me/919881120622" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="link-wipe" href="https://www.instagram.com/the_design_edit.09" target="_blank" rel="noopener noreferrer">@the_design_edit.09</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 The Design Edit. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

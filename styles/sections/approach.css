@@ -1,0 +1,156 @@
+.approach {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+
+
+.js .approach {
+  min-height: 260vh;
+}
+
+.approach-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding-block: clamp(84px, 10vh, 130px) clamp(48px, 6vh, 80px);
+}
+
+.approach-steps {
+  display: grid;
+  gap: 32px;
+}
+
+.approach-step {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.45s var(--ease);
+}
+
+.approach-step h2 {
+  font-size: clamp(1.8rem, 3.2vw, 3.1rem);
+  margin-top: 8px;
+}
+
+.approach-step p {
+  margin-top: 12px;
+  max-width: 40ch;
+  color: var(--ink-60);
+}
+
+.js .approach-step.is-active {
+  border-top-color: var(--ox);
+}
+
+.js .approach-step.is-active .label {
+  color: var(--ox);
+}
+
+.approach-stage {
+  position: relative;
+  min-height: clamp(320px, 52vh, 560px);
+  display: grid;
+  align-items: center;
+}
+
+.approach-back {
+  position: relative;
+  width: 88%;
+  margin-left: auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.approach-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper) 0%, rgba(244, 242, 238, 0.55) 32%, rgba(244, 242, 238, 0) 68%);
+  pointer-events: none;
+}
+
+.approach-back img,
+.approach-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.approach-front {
+  position: absolute;
+  left: 0;
+  bottom: 4%;
+  width: 52%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--paper);
+  background: var(--paper-2);
+}
+
+@media (max-width: 899px) {
+  .js .approach {
+    min-height: auto;
+  }
+  .approach-sticky {
+    position: static;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--bay);
+  }
+  .js .approach-step:not(.is-active) {
+    opacity: 1;
+  }
+  .approach-stage {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .approach {
+    min-height: auto;
+  }
+  .approach-sticky {
+    position: static;
+    min-height: auto;
+  }
+  .js .approach-step:not(.is-active) {
+    opacity: 1;
+  }
+}
+
+/* Editorial composition: one generous image and a compact process index. */
+.js .approach { min-height: 160vh; }
+.approach-sticky { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(48px,7vw,120px); }
+.approach-steps { gap: 0; align-content: center; }
+.approach-heading { margin: 22px 0 38px; font-size: clamp(3rem,4.5vw,5.5rem); line-height: .98; letter-spacing: -.045em; }
+.approach-heading em { color: var(--ox); font-weight: 400; }
+.approach-step { padding: 17px 0; display: grid; grid-template-columns: 110px 1fr; column-gap: 18px; }
+.approach-step .label { grid-row: 1 / 3; padding-top: 6px; font-size: .61rem; }
+.approach-step h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.35rem,1.7vw,1.8rem); font-weight: 400; line-height: 1.1; }
+.approach-step p { grid-column: 2; margin: 8px 0 0; font-size: .9rem; line-height: 1.55; }
+.approach-stage { min-height: 0; display: block; padding: 0 0 8% 0; }
+.approach-back { width: 100%; aspect-ratio: 4 / 4.7; background: #ded5ca; }
+.approach-back::after { background: linear-gradient(0deg, rgba(25,15,12,.65), transparent 30%); }
+.approach-back picture { display: block; width: 100%; height: 100%; }
+.approach-back img { object-position: 62% center; }
+.approach-caption { position: absolute; z-index: 1; bottom: 24px; right: 26px; display: flex; gap: 18px; color: #fff8ef; font-size: .67rem; letter-spacing: .14em; text-transform: uppercase; }
+.approach-front { width: 32%; aspect-ratio: 4/3; left: -8%; bottom: 0; border: 7px solid var(--paper); }
+.approach-front picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 899px) {
+  .js .approach { min-height: 0; }
+  .approach-sticky { display: flex; flex-direction: column; align-items: stretch; gap: 38px; }
+  .approach-heading { font-size: clamp(2.8rem,9vw,4.5rem); margin-bottom: 30px; }
+  .approach-stage { margin-left: 8%; }
+  .approach-back { aspect-ratio: 4 / 3.6; }
+}
+@media (max-width: 480px) {
+  .approach-step { grid-template-columns: 84px 1fr; gap: 0 10px; }
+  .approach-step .label { font-size: .55rem; letter-spacing: .12em; }
+  .approach-front { width: 40%; }
+}
+

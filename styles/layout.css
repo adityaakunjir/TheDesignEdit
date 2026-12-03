@@ -1,0 +1,117 @@
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+.bay {
+  padding-block: var(--bay);
+}
+
+.rule {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: var(--line);
+  margin: 0;
+}
+
+.rule--strong {
+  background: var(--line-strong);
+}
+
+.label {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--t-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ox);
+  line-height: 1.4;
+}
+
+.label--muted {
+  color: var(--ink-60);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+}
+
+@media (max-width: 899px) {
+  .grid-12 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .grid-12 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Captioned editorial figure */
+.figure-frame {
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.figure-card:hover .figure-frame img {
+  transform: scale(1.03);
+}
+
+.figure-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.figure-caption h3 {
+  font-size: var(--t-h3);
+}
+
+.figure-caption .meta {
+  font-size: var(--t-label);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-60);
+  text-align: right;
+}
+
+/* Ordered hairline list row */
+.list-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  transition: transform 0.45s var(--ease), color 0.35s var(--ease);
+}
+
+.list-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.list-row.is-active,
+.list-row:hover {
+  transform: translateX(16px);
+  color: var(--ox);
+}

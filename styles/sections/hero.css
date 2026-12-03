@@ -1,0 +1,206 @@
+.room-hero {
+  position: relative;
+  background: var(--night);
+  color: var(--paper);
+  min-height: 100svh;
+}
+
+.js .room-hero {
+  height: 360vh;
+}
+
+.room-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(88px, 11vh, 130px) var(--gut) clamp(28px, 4vh, 48px);
+}
+
+.room-poster,
+.room-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.room-poster {
+  object-fit: cover;
+  z-index: 0;
+}
+
+.room-canvas {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+  pointer-events: none;
+}
+
+.room-canvas.is-live {
+  opacity: 1;
+}
+
+.room-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(28, 17, 14, .68), transparent 65%), linear-gradient(180deg, rgba(20, 16, 15, .3), transparent 35%, rgba(20, 16, 15, .6));
+  pointer-events: none;
+}
+
+.room-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.room-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.room-meta .label {
+  color: var(--paper);
+  opacity: 0.78;
+}
+
+.room-chapters {
+  position: relative;
+  max-width: 520px;
+  margin-top: auto;
+  padding-bottom: 24px;
+}
+
+.room-chapter h1,
+.room-chapter h2 {
+  color: var(--paper);
+  margin-top: 12px;
+  font-size: clamp(3.5rem, 6vw, 6.6rem);
+  line-height: .95;
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 24px rgba(20, 10, 8, .25);
+}
+
+.room-chapter p {
+  margin-top: 16px;
+  max-width: 42ch;
+  color: rgba(244, 242, 238, 0.84);
+}
+
+.room-chapter .label {
+  color: var(--paper);
+  opacity: 0.8;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.room-chapter .label::before { content: ''; width: 28px; height: 1px; background: #d4b4a1; }
+.room-chapter p { font-size: clamp(.9rem, 1.1vw, 1rem); line-height: 1.65; max-width: 34ch; font-weight: 400; }
+.room-meta { align-self: flex-end; }
+.room-meta .label:first-child { display: none; }
+.room-meter { max-width: 520px; }
+
+.js .room-chapter {
+  position: absolute;
+  left: 0;
+  bottom: 24px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  pointer-events: none;
+}
+
+.js .room-chapter.is-active {
+  position: relative;
+  bottom: auto;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+html:not(.js) .room-chapter:not(:first-child) {
+  display: none;
+}
+
+.room-meter {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(244, 242, 238, 0.22);
+}
+
+.room-meter-num {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-meter-bar {
+  height: 1px;
+  background: rgba(244, 242, 238, 0.24);
+  position: relative;
+  overflow: hidden;
+}
+
+.room-meter-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform-origin: left center;
+  transform: scaleX(0.25);
+}
+
+.room-meter-hint {
+  font-size: var(--t-label);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(244, 242, 238, 0.72);
+}
+
+@media (max-width: 599px) {
+  .room-meter-hint {
+    display: none;
+  }
+  .room-meter {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .room-hero {
+    height: auto;
+  }
+  .js .room-chapter:not(:first-child) {
+    display: none;
+  }
+}
+
+/* A restrained architectural caption, anchored like a material sample. */
+.room-scrim { background: linear-gradient(90deg, rgba(24,14,12,.52), transparent 54%), linear-gradient(0deg, rgba(24,14,12,.58), transparent 43%); }
+.room-chapters { max-width: 470px; padding: 0 0 26px 22px; border-left: 1px solid rgba(232,212,197,.65); }
+.room-chapter h1, .room-chapter h2 { margin-top: 20px; font-size: clamp(3.1rem, 5.15vw, 5.35rem); line-height: 1.01; letter-spacing: -.035em; }
+.room-chapter h1 em, .room-chapter h2 em { color: #e3c9b9; font-weight: 400; }
+.room-chapter .label { font-size: .65rem; letter-spacing: .22em; opacity: .9; }
+.room-chapter .label::before { display: none; }
+.room-chapter p { margin-top: 20px; max-width: 28ch; color: rgba(255,248,242,.87); font-size: .95rem; line-height: 1.6; }
+.room-meter { width: min(470px,100%); gap: 14px; padding-top: 15px; border-color: rgba(244,242,238,.28); }
+.room-meter-num { font-size: 1rem; }
+.room-meter-hint { font-size: .6rem; letter-spacing: .15em; }
+@media (max-width: 599px) {
+  .room-chapters { padding-left: 16px; max-width: 340px; }
+  .room-chapter h1, .room-chapter h2 { font-size: clamp(3rem, 12vw, 4rem); }
+  .room-chapter p { font-size: .9rem; }
+}

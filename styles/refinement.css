@@ -1,0 +1,120 @@
+/* A consistent, quieter scale across the studio's editorial pages. */
+:root {
+  --t-display: clamp(2.7rem, 5.2vw, 5rem);
+  --t-h2: clamp(2.25rem, 3.7vw, 3.6rem);
+  --t-h3: clamp(1.25rem, 1.6vw, 1.65rem);
+  --bay: clamp(72px, 8vw, 120px);
+  --ox: #690006;
+}
+.wrap { max-width: 1360px; }
+h1, h2, .t-display, .t-h2 { line-height: 1.04; letter-spacing: -.035em; }
+.statement-copy { font-size: clamp(2rem, 3.4vw, 3.4rem); max-width: 30ch; line-height: 1.17; }
+.statement-stats { margin-top: clamp(40px, 5vw, 68px); }
+.statement-stat strong { font-size: clamp(1.5rem, 2vw, 2rem); }
+.js .approach { min-height: 130vh; }
+.approach-sticky { min-height: 100svh; grid-template-columns: minmax(0,1fr) minmax(0,.85fr); gap: clamp(48px,7vw,96px); }
+.approach-heading { font-size: clamp(2.5rem,3.5vw,3.5rem); line-height: 1.04; }
+.approach-back { aspect-ratio: 4 / 3.7; }
+.approach-stage { width: 100%; max-width: 510px; justify-self: end; }
+.approach-front { width: 30%; }
+.approach-step h3 { font-size: clamp(1.25rem,1.5vw,1.55rem); }
+.work-head { margin-bottom: clamp(32px,4vw,56px); }
+.work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(28px,4vw,56px); }
+.work-wide, .work-cinema { max-width: none; }
+.work-pair { display: contents; }
+.work-pair .work-offset { margin-top: 0; }
+.work-wide .figure-frame, .work-cinema .figure-frame, .work-pair .figure-card:first-child .figure-frame, .work-pair .work-offset .figure-frame { aspect-ratio: 4 / 3; }
+.services-grid, .studio-grid { grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(40px,7vw,96px); }
+.services-visual, .studio-portrait { width: 100%; max-width: 480px; }
+.studio-portrait { aspect-ratio: 4 / 4.5; }
+.process-step { min-height: 210px; gap: 28px; }
+.contact-band { padding-block: clamp(68px,7vw,104px); }
+.room-chapter h1, .room-chapter h2 { font-size: clamp(3rem,4.3vw,4.4rem); }
+@media (max-width: 899px) {
+  .js .approach { min-height: 0; }
+  .approach-sticky { min-height: 0; }
+  .approach-stage { max-width: 560px; align-self: center; }
+  .approach-heading { font-size: clamp(2.4rem,7vw,3.5rem); }
+  .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .services-grid, .studio-grid { grid-template-columns: 1fr; }
+  .services-visual, .studio-portrait { max-width: 560px; }
+}
+@media (max-width: 599px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .room-chapter h1, .room-chapter h2 { font-size: clamp(2.8rem,11vw,3.5rem); }
+  .statement-copy { font-size: clamp(1.9rem,7vw,2.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { .js .approach { min-height: 0; } .approach-sticky { min-height: 0; } }
+
+/* Mobile puts the complete landscape room above a compact editorial caption. */
+@media (max-width: 699px) {
+  :root { --gut: 20px; --bay: 68px; --t-h2: clamp(2rem, 8vw, 2.6rem); --t-h3: 1.25rem; }
+  .js .room-hero { height: 260svh; }
+  .room-sticky { height: 100svh; min-height: 500px; display: block; padding: 0 20px 24px; background: #1b1210; }
+  .room-poster, .room-canvas { top: 70px; bottom: auto; height: min(44svh, 72vw); object-fit: cover; }
+  .room-scrim { background: linear-gradient(180deg,rgba(20,12,10,.28),transparent 18%,transparent 30%,#1b1210 calc(70px + min(44svh,72vw))); }
+  .room-inner { height: 100%; padding-top: calc(70px + min(44svh,72vw)); justify-content: flex-end; }
+  .room-meta { position: absolute; top: calc(80px + min(44svh, 72vw)); right: 0; }
+  .room-meta .label { font-size: .55rem; }
+  .room-chapters { margin-top: auto; padding: 0 0 16px 14px; max-width: 290px; }
+  .room-chapter h1, .room-chapter h2 { font-size: clamp(2.35rem, 9vw, 3rem); margin-top: 10px; }
+  .room-chapter p { margin-top: 12px; font-size: .85rem; line-height: 1.45; }
+  .room-chapter .label { font-size: .6rem; }
+  .room-meter { padding-top: 12px; }
+  .statement-copy { font-size: clamp(1.8rem, 6.8vw, 2.2rem); }
+  .statement-stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .statement-stat, .statement-stat:not(:first-child) { padding: 14px 4px 0 0; border: 0; }
+  .statement-stat strong { font-size: 1.25rem; }
+  .statement-stat span { font-size: .73rem; line-height: 1.4; }
+  .approach-heading { font-size: clamp(2.05rem, 7vw, 2.7rem); }
+  .approach-sticky { gap: 30px; }
+  .approach-stage { width: 90%; }
+  .work-head { gap: 16px; }
+  .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 14px; }
+  .figure-caption { flex-wrap: wrap; gap: 4px; }
+  .figure-caption h3 { font-size: 1.1rem; }
+  .figure-caption .meta { font-size: .58rem; line-height: 1.4; text-align: left; }
+  .services-grid, .studio-grid { gap: 28px; }
+  .services-visual { aspect-ratio: 16/10; }
+  .studio-portrait { width: 72%; max-width: 320px; aspect-ratio: 4/4.2; }
+  .service-btn { padding-block: 17px; }
+  .service-btn strong { font-size: 1.2rem; }
+  .process-track { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .process-step, .process-step:first-child { padding: 18px 12px 18px 0; gap: 12px; border-right: 0; min-height: 0; }
+  .process-step:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+  .process-step:last-child { grid-column: 1 / -1; }
+  .process-step p { font-size: .85rem; }
+  .contact-cta { font-size: clamp(2.2rem,8vw,3rem); line-height: 1.08; }
+}
+@media (max-width: 350px) { .work-grid { grid-template-columns: 1fr; } }
+@media (max-width: 699px) and (prefers-reduced-motion: reduce) { .js .room-hero { height: auto; } }
+
+/* The approach section flows at the reader's pace. */
+.js .approach { min-height: 0; }
+.approach-sticky { position: static; min-height: 0; padding-block: var(--bay); }
+.approach-stage { padding: 0; align-self: center; }
+.approach-back { aspect-ratio: 4 / 3; }
+.approach-back::after { display: none; }
+.approach-caption { position: static; display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-60); font-size: .61rem; letter-spacing: .12em; }
+.approach-step { border-color: var(--line); }
+@media (max-width: 899px) { .approach-stage { margin: 0; width: 100%; align-self: flex-start; } }
+
+/* A small studio folio, using the same warm paper and oxblood as the brand. */
+.approach-sticky { grid-template-columns: minmax(0,1fr) minmax(0,.82fr); gap: clamp(56px,8vw,112px); }
+.approach-heading { max-width: 13ch; margin-bottom: 42px; }
+.approach-step { grid-template-columns: 92px 1fr; padding-block: 16px; }
+.approach-step .label { color: var(--ox); letter-spacing: .13em; }
+.approach-step h3 { font-size: 1.4rem; }
+.approach-stage { max-width: 480px; padding: clamp(18px,2vw,26px); background: #ece6df; }
+.approach-stage-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 14px; color: var(--ox); font-size: .58rem; letter-spacing: .14em; }
+.approach-back { aspect-ratio: 4 / 3; }
+.approach-caption { margin-top: 0; padding-top: 15px; border: 0; font-size: .58rem; }
+@media (max-width: 899px) { .approach-sticky { gap: 30px; } .approach-stage { max-width: 480px; } }
+@media (max-width: 599px) { .approach-heading { margin-bottom: 28px; } .approach-step { grid-template-columns: 80px 1fr; } .approach-step h3 { font-size: 1.25rem; } .approach-stage { width: 100%; padding: 16px; } .approach-stage-head, .approach-caption { font-size: .55rem; } }
+
+.approach-step { position: relative; }
+.approach-step::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--ox); transform: scaleX(0); transform-origin: left; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.approach-step.is-reading::before { transform: scaleX(1); }
+.approach-step h3 { transition: color .45s ease; }
+.approach-step.is-reading h3 { color: var(--ox); }
+@media (prefers-reduced-motion: reduce) { .approach-step::before, .approach-step h3 { transition: none; } }

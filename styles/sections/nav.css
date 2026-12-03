@@ -1,0 +1,185 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: var(--gut);
+  color: var(--paper);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+/* A restrained floating frame for the original brand mark. */
+.nav,.nav.is-solid{top:14px;left:clamp(14px,2.4vw,36px);right:clamp(14px,2.4vw,36px);height:68px;padding-inline:clamp(20px,2vw,32px);border:1px solid rgba(105,0,6,.13);border-radius:14px;background:rgba(251,247,244,.96);color:var(--ink);box-shadow:0 10px 36px rgba(35,15,15,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav .wordmark,.nav-links,.nav.is-solid .wordmark,.nav.is-solid .nav-links{mix-blend-mode:normal}
+.nav .wordmark img,.nav.is-solid .wordmark img{height:40px;filter:none}
+.nav-links{gap:clamp(24px,3vw,48px);font-size:.84rem;letter-spacing:.01em}
+.nav-links a{transition:color .25s ease}
+.nav-links a:hover,.nav-links a:focus-visible{color:#690006}
+.nav-actions .pill{min-height:42px;padding:0 22px;border-radius:9px;font-size:.8rem;transition:background-color .25s,color .25s,transform .25s}
+.nav-actions .pill:hover{transform:translateY(-2px)}
+@media(max-width:899px){.js .nav,.js .nav.is-solid{top:10px;left:12px;right:12px;height:62px;padding-inline:16px;border-radius:12px}.js .nav .wordmark img{height:36px}.menu-btn{border:1px solid rgba(105,0,6,.18);border-radius:9px;color:#690006}.menu-drawer{padding-top:100px}}
+@media(prefers-reduced-motion:reduce){.nav,.nav *{transition:none!important}.nav-actions .pill:hover{transform:none}}
+
+.nav .wordmark,
+.nav-links {
+  mix-blend-mode: difference;
+}
+
+.nav .wordmark {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav .wordmark img {
+  height: 36px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  transition: filter 0.35s var(--ease);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 40px);
+  font-size: 0.875rem;
+}
+
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav.is-solid {
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.nav.is-solid .wordmark,
+.nav.is-solid .nav-links {
+  mix-blend-mode: normal;
+}
+
+.nav.is-solid .wordmark img {
+  filter: none;
+}
+
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+
+.menu-btn[aria-expanded="true"] span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.menu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 96px var(--gut) 48px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+.menu-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-drawer a:not(.pill) {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-drawer .pill {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 899px) {
+  .js .nav {
+    grid-template-columns: 1fr auto;
+  }
+  .js .nav-links,
+  .js .nav-actions .pill {
+    display: none;
+  }
+  .js .menu-btn {
+    display: inline-flex;
+  }
+  /* No-JS mobile fallback: keep nav readable & accessible without drawer */
+  html:not(.js) .nav {
+    position: relative;
+    height: auto;
+    min-height: 72px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 12px;
+    mix-blend-mode: normal;
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  html:not(.js) .nav .wordmark img {
+    filter: none;
+  }
+  html:not(.js) .nav-links {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  html:not(.js) .nav-actions {
+    justify-self: start;
+  }
+}
+
+.nav .wordmark,.nav .nav-links{mix-blend-mode:normal}
+.nav .wordmark img{height:40px;filter:none}
+.nav .nav-links{gap:clamp(24px,3vw,48px);font-size:.84rem;letter-spacing:.01em}
+@media(max-width:899px){.js .nav .wordmark img{height:36px}.js .menu-btn{border:1px solid rgba(105,0,6,.18);border-radius:9px;color:#690006}.js .menu-drawer{padding-top:100px}}
+
+/* The room remains visible through the header for its entire scroll. */
+.js .nav:not(.is-solid){background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+.js .nav:not(.is-solid) .nav-links a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.js .nav:not(.is-solid) .wordmark img{filter:none}
+.js .nav:not(.is-solid) .menu-btn{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(20,10,10,.24)}
+.js .nav:has(.menu-btn[aria-expanded="true"]){background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:0 10px 36px rgba(35,15,15,.14)}
+.js .nav:has(.menu-btn[aria-expanded="true"]) .menu-btn{color:#690006;background:transparent;border-color:rgba(105,0,6,.18)}

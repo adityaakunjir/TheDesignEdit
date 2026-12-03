@@ -1,0 +1,71 @@
+.work {
+  border-bottom: 1px solid var(--line);
+}
+
+.work-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.work-head h2 {
+  margin-top: 12px;
+}
+
+.work-head p {
+  max-width: 38ch;
+  color: var(--ink-60);
+  justify-self: end;
+}
+
+.work-grid {
+  display: grid;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.work-wide .figure-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.work-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.work-pair .figure-card:first-child .figure-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.work-pair .work-offset {
+  margin-top: clamp(32px, 8vw, 120px);
+}
+
+.work-pair .work-offset .figure-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.work-cinema .figure-frame {
+  aspect-ratio: 21 / 9;
+}
+
+@media (max-width: 899px) {
+  .work-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-head p {
+    justify-self: start;
+  }
+  .work-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-pair .work-offset {
+    margin-top: 0;
+  }
+  .work-cinema .figure-frame {
+    aspect-ratio: 16 / 10;
+  }
+}

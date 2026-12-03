@@ -1,0 +1,20 @@
+{
+  "name": "the-design-edit-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4180"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@fontsource/hanken-grotesk": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.8",
+    "axe-core": "^4.14.1",
+    "sharp": "^0.34.5",
+    "vite": "^7.3.1"
+  }
+}
