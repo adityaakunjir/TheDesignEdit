@@ -20,7 +20,7 @@ export function startRoomScene(canvas) {
 
   // Match Blender's 22mm lens framing inside the room (3.6, 2.9, 2.35 Z-up -> 3.6, 2.35, -2.9 Y-up)
   const camera = new THREE.PerspectiveCamera(
-    62,
+    mobile ? 90 : 62,
     (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight),
     0.1,
     60
@@ -66,7 +66,7 @@ export function startRoomScene(canvas) {
   // Load GLB while keeping the poster visible until the real room is ready
   const loader = new GLTFLoader();
   loader.load(
-    'assets/room/the-design-edit-room.glb?v=20261203-detail2',
+    'assets/room/the-design-edit-room-v2.glb',
     (gltf) => {
       // Hide FrontReturn so wide camera orbits inside the room are never occluded
       gltf.scene.traverse((obj) => {

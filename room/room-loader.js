@@ -28,7 +28,7 @@
     booted = true;
     try {
       await loadScript('vendor/three.min.js');
-      const { startRoomScene } = await import('./room-scene.js?v=mobile1');
+      const { startRoomScene } = await import('./room-scene.js?v=mobile-hero9');
       startRoomScene(canvas);
     } catch (err) {
       console.warn('3D room unavailable; keeping poster fallback', err);
