@@ -5,6 +5,7 @@ export function startRoomScene(canvas) {
   if (!THREE || !canvas) return;
 
   const mobile = window.matchMedia('(max-width: 699px)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: mobile ? 'low-power' : 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.35));
   renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
@@ -54,10 +55,12 @@ export function startRoomScene(canvas) {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(4, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power * 0.91, power * 0.8), side: THREE.DoubleSide }));
     panel.position.set(x, y, z); panel.lookAt(0, 1, 0); envScene.add(panel);
   }
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(envScene, 0.08, 0.1, 30);
-  scene.environment = environment.texture;
-  pmrem.dispose();
+  if (!mobile) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const environment = pmrem.fromScene(envScene, 0.08, 0.1, 30);
+    scene.environment = environment.texture;
+    pmrem.dispose();
+  }
   envScene.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
 
   const roomGroup = new THREE.Group();
@@ -105,6 +108,7 @@ export function startRoomScene(canvas) {
   let curMouseY = 0;
   let inView = true;
   let rafId = 0;
+  let lastFrame = 0;
   const wake = () => { if (!rafId && inView && !document.hidden) rafId = requestAnimationFrame(() => loop()); };
 
   const updateScroll = () => {
@@ -171,9 +175,14 @@ export function startRoomScene(canvas) {
   const loop = () => {
     rafId = 0;
     if (!inView || document.hidden) return;
+    if (mobile && performance.now() - lastFrame < 33) {
+      rafId = requestAnimationFrame(loop);
+      return;
+    }
+    lastFrame = performance.now();
 
     // Smooth damped interpolation for both scroll dolly and pointer parallax
-    curProgress += (targetProgress - curProgress) * 0.07;
+    curProgress += ((reduced ? 0 : targetProgress) - curProgress) * 0.07;
     curMouseX += (targetMouseX - curMouseX) * 0.06;
     curMouseY += (targetMouseY - curMouseY) * 0.06;
 
