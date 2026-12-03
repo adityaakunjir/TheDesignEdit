@@ -30,25 +30,6 @@ function copyRuntimeAssets() {
           fs.copyFileSync(src, path.join(dist, f));
         }
       }
-      // Inline critical CSS (tokens + base + nav + hero) into dist/index.html
-      const htmlPath = path.join(dist, 'index.html');
-      if (fs.existsSync(htmlPath)) {
-        let html = fs.readFileSync(htmlPath, 'utf8');
-        const criticalFiles = [
-          'styles/tokens.css',
-          'styles/base.css',
-          'styles/sections/nav.css',
-          'styles/sections/hero.css',
-        ];
-        const criticalCss = criticalFiles
-          .map((f) => fs.readFileSync(path.join(root, f), 'utf8'))
-          .join('\n')
-          .replace(/\/\*[\s\S]*?\*\//g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        html = html.replace('</head>', `<style>${criticalCss}</style></head>`);
-        fs.writeFileSync(htmlPath, html);
-      }
     },
   };
 }
