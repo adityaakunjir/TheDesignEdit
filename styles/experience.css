@@ -1,0 +1,249 @@
+/* Interactive layer (mobile-first). Loaded after the legacy section sheets,
+   before motion.css. Each block names the script that drives it.
+   Breakpoint: ≤899px is the touch/mobile layout. */
+
+:root { --brass: #c49a63; --brass-soft: #e9c99a; }
+
+/* ===== Work: swipe gallery (scripts/work.js → initGallery) ===== */
+.work-status { display: none; }
+@media (max-width: 899px) {
+  .work .work-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
+    scroll-padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .work .work-grid::-webkit-scrollbar { display: none; }
+  .work .work-pair { display: contents; }
+  .work .figure-card { flex: 0 0 84%; scroll-snap-align: start; margin: 0; }
+  .work .figure-card .figure-frame { aspect-ratio: 4 / 5; }
+  /* Wider than the frame so the sideways parallax never shows an edge. */
+  .work .figure-frame img { width: 118%; max-width: none; margin-left: -9%; }
+  .work .figure-caption { display: block; padding-top: 16px; }
+  .work .figure-caption h3 { font-size: 1.4rem; line-height: 1.15; }
+  .work .figure-caption .meta { display: block; margin-top: 6px; font-size: .62rem; letter-spacing: .14em; text-align: left; }
+
+  .work-status {
+    display: flex; align-items: center; gap: 14px; margin-top: 26px;
+    font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-60);
+  }
+  .work-count b { color: var(--ink); font-weight: 500; }
+  .work-progress { position: relative; flex: 1; height: 1px; background: var(--line); overflow: hidden; }
+  .work-progress i {
+    position: absolute; inset: 0; background: var(--ox);
+    transform-origin: left; transform: scaleX(.25); transition: transform .5s var(--ease-room);
+  }
+  .work-hint::after { content: ' →'; }
+}
+
+/* ===== Services: tap-to-open rows on mobile (scripts/services.js) ===== */
+.service-media { display: none; }
+@media (max-width: 899px) {
+  .services .services-visual { display: none; }
+  .service-media { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease-room); }
+  .service-media > div { min-height: 0; overflow: hidden; }
+  .service-media img {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 2px 0 22px;
+    scale: 1.08; opacity: .4; transition: scale 1.2s var(--ease-room), opacity .7s var(--ease-room);
+  }
+  .service-item.is-active .service-media { grid-template-rows: 1fr; }
+  .service-item.is-active .service-media img { scale: 1; opacity: 1; }
+  .service-btn::after { transition: transform .5s var(--ease-room); }
+  .service-item.is-active .service-btn::after { transform: rotate(90deg); }
+}
+
+/* ===== Process: brass rail that draws itself (scripts/process.js sets --p) ===== */
+.process-track { position: relative; --p: 0; }
+.process-rail { position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none; }
+.process-rail i {
+  position: absolute; inset: 0; background: var(--brass);
+  transform-origin: left; transform: scaleX(var(--p));
+}
+.process-step { position: relative; transition: opacity .7s var(--ease-room); }
+.process-step::before {
+  content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(245, 231, 221, .3); transition: background-color .5s var(--ease-room), box-shadow .5s var(--ease-room);
+}
+.process-step:not(:first-child)::before { left: 24px; }
+.process .process-step .label {
+  font-family: var(--serif); font-weight: 300; font-size: clamp(1.35rem, 1.7vw, 1.7rem);
+  letter-spacing: -.01em; text-transform: none; color: #fff8f1; transition: color .6s var(--ease-room);
+}
+.motion-ready .process-step:not(.is-lit) { opacity: .42; }
+.process-step.is-lit::before { background: var(--brass); box-shadow: 0 0 0 5px rgba(196, 154, 99, .18); }
+.process-step.is-lit .label { color: var(--brass-soft); }
+
+@media (max-width: 899px) {
+  .process .process-track {
+    display: grid; grid-template-columns: 1fr; padding-left: 30px; border: 0;
+  }
+  .process-rail { left: 3px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; background: rgba(245, 231, 221, .16); }
+  .process-rail i { transform-origin: top; transform: scaleY(var(--p)); }
+  .process .process-step, .process .process-step:first-child, .process .process-step:last-child {
+    min-height: 0; padding: 0 0 34px; gap: 10px; border: 0 !important; grid-column: auto;
+  }
+  .process-step::before, .process-step:not(:first-child)::before { left: -30px; top: 12px; }
+  .process .process-step .label { font-size: 1.55rem; }
+  .process .process-step p { font-size: 1rem; line-height: 1.55; max-width: 30ch; }
+}
+
+/* ===== Studio: magazine-cover portrait on mobile ===== */
+.studio-portrait { position: relative; }
+@media (max-width: 899px) {
+  .studio .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .studio .studio-copy { display: contents; }
+  .studio .studio-portrait {
+    grid-area: 1 / 1; width: auto !important; max-width: none; margin-inline: calc(var(--gut) * -1); aspect-ratio: 4 / 5;
+  }
+  .studio .studio-portrait::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 34%, rgba(20, 12, 10, .5) 62%, rgba(20, 12, 10, .9));
+  }
+  .studio .studio-head { grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; padding-bottom: 28px; }
+  .studio .studio-head .label { color: var(--brass-soft); }
+  .studio .studio-head h2 { color: var(--paper); }
+  .studio .studio-role { color: rgba(244, 242, 238, .82); margin-top: 6px; font-size: 1.15rem; }
+  .studio .studio-bio { margin-top: 32px; }
+  .studio .studio-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ===== Dock CTA: one-thumb WhatsApp on mobile (scripts/nav.js) ===== */
+.dock-cta { display: none; }
+@media (max-width: 899px) {
+  .dock-cta {
+    position: fixed; z-index: 70; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 22px; border-radius: 999px;
+    background: var(--ox); color: var(--paper); font-size: .95rem;
+    box-shadow: 0 12px 32px rgba(40, 10, 10, .3);
+    transform: translateY(160%); transition: transform .6s var(--ease-room);
+  }
+  .dock-cta.is-shown { transform: none; }
+  .dock-cta:active { scale: .98; }
+  .dock-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass-soft); }
+  .dock-sub { margin-left: auto; font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+  .dock-arrow { font-size: 1rem; }
+  /* Room for the dock so it never covers the last lines of the footer. */
+  .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-cta, .service-media, .service-media img, .work-progress i { transition: none; }
+}
+
+/* ===== Doorway: the room brightens into the paper page (scripts/main.js sets
+   --exit 0→1 over the last 20% of the hero; room-scene.js pushes the camera
+   forward and blooms the exposure over the same stretch). ===== */
+.room-hero { --exit: 0; }
+.js .room-hero { height: 430vh; }
+.room-exit {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  /* Light first: a warm bloom from where you're walking… */
+  background: radial-gradient(120% 90% at 50% 58%, #fffaf2 0%, rgba(255, 250, 242, .85) 30%, rgba(255, 250, 242, 0) 72%);
+  opacity: clamp(0, var(--exit) * 1.6, 1);
+}
+/* …then the page itself: flat paper, so the sticky room hands over seamlessly. */
+.room-exit i { position: absolute; inset: 0; background: var(--paper) var(--grain); opacity: clamp(0, (var(--exit) - .35) / .4, 1); }
+.room-scrim { opacity: calc(1 - var(--exit) * 1.4); }
+.room-inner { opacity: clamp(0, 1 - var(--exit) * 2.2, 1); transform: translateY(calc(var(--exit) * -24px)); }
+@media (max-width: 699px) { .js .room-hero { height: 320svh; } }
+@media (prefers-reduced-motion: reduce) { .js .room-hero { height: auto; } .room-exit { display: none; } }
+
+/* ===== Statement: the arrival =====
+   It slides up over the hero's last stretch, so its words rise out of the
+   light while the room is still fading (≈ halfway through the exit) rather
+   than after a screen of empty paper. Tuned by eye from headless captures. */
+.statement { padding-top: clamp(56px, 8vw, 120px); position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .statement { margin-top: -55vh; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 699px) {
+  .js .statement { margin-top: -42svh; }
+}
+.statement .statement-copy {
+  max-width: 21ch;
+  margin-top: 28px;
+  font-size: clamp(2.3rem, 5.6vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+}
+.statement-proof {
+  display: flex; align-items: center; gap: 18px; margin-top: clamp(36px, 5vw, 64px);
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-60);
+}
+.statement-proof::before { content: ''; width: clamp(40px, 6vw, 96px); height: 1px; background: var(--brass); flex: none; }
+@media (max-width: 699px) {
+  .statement .statement-copy { font-size: clamp(2.1rem, 9.4vw, 2.7rem); line-height: 1.05; }
+  .statement-proof { align-items: flex-start; font-size: .64rem; line-height: 1.7; gap: 14px; }
+  .statement-proof::before { margin-top: .85em; width: 32px; }
+}
+
+/* ===== Dusk close (scripts/dusk.js sets --dusk 0→1) =====
+   Bookends the hero: the paper day fades into evening, a lamp-lit room
+   resolves behind the final invitation, and the footer stays at night. */
+.dusk {
+  --dusk: 0;
+  --bleed: min(26vh, 220px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: min(100svh, 980px);
+  padding-block: calc(var(--bleed) + 40px) clamp(64px, 8vw, 120px);
+  background: var(--night);
+}
+/* Daylight leaving: the paper above bleeds down into the evening. */
+.dusk::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: var(--bleed); z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper), rgba(244, 242, 238, .55) 40%, rgba(244, 242, 238, 0));
+}
+.dusk > .wrap { position: relative; z-index: 3; width: 100%; }
+.dusk-media { position: absolute; inset: 0; z-index: 0; }
+.dusk-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
+  transform: scale(calc(1.14 - var(--dusk) * .14));
+  will-change: transform;
+}
+/* Evening: deep at first, lifting as the lamps warm the room. */
+.dusk-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(20, 16, 15, .55), rgba(20, 16, 15, .1) 70%), rgba(28, 16, 12, .62);
+  opacity: calc(1 - var(--dusk) * .3);
+}
+/* Fixed floor of night so the scene lands on the footer without a seam. */
+.dusk-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 40%, rgba(20, 16, 15, .7) 75%, var(--night) 100%);
+}
+.dusk-lamps {
+  position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none;
+  background:
+    radial-gradient(28% 30% at 46% 24%, rgba(255, 186, 110, .45), transparent 70%),
+    radial-gradient(22% 26% at 62% 32%, rgba(255, 170, 96, .35), transparent 70%),
+    radial-gradient(40% 40% at 82% 46%, rgba(233, 201, 154, .22), transparent 72%);
+  opacity: var(--dusk);
+}
+.dusk .contact-title em { color: var(--brass-soft); }
+.dusk .contact-lead { color: rgba(244, 242, 238, .82); }
+.dusk .btn-line { background: rgba(20, 16, 15, .28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dusk .btn-paper { box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+
+/* Night footer: the house after dark. */
+.site-footer { background: var(--night); color: rgba(244, 242, 238, .88); }
+.site-footer .label { color: var(--brass-soft); }
+.site-footer .footer-col p, .site-footer .footer-copy { color: rgba(244, 242, 238, .55); }
+.site-footer .footer-copy { border-top-color: rgba(244, 242, 238, .12); }
+.site-footer .footer-logo img { filter: brightness(0) invert(1); opacity: .9; }
+
+@media (max-width: 899px) {
+  .dusk { --bleed: min(18vh, 140px); min-height: 100svh; }
+  .dusk-media img { object-position: 55% 40%; }
+  .dusk-shade { background: rgba(28, 16, 12, .55); }
+  .dusk-media::after { background: linear-gradient(180deg, transparent 25%, rgba(20, 16, 15, .78) 62%, var(--night) 100%); }
+  .dusk .contact-title { font-size: clamp(2.9rem, 13vw, 4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dusk-media img { transform: none; will-change: auto; }
+}

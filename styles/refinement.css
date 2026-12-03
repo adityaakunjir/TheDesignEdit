@@ -28,7 +28,6 @@ h1, h2, .t-display, .t-h2 { line-height: 1.04; letter-spacing: -.035em; }
 .services-visual, .studio-portrait { width: 100%; max-width: 480px; }
 .studio-portrait { aspect-ratio: 4 / 4.5; }
 .process-step { min-height: 210px; gap: 28px; }
-.contact-band { padding-block: clamp(68px,7vw,104px); }
 .room-chapter h1, .room-chapter h2 { font-size: clamp(3rem,4.3vw,4.4rem); }
 @media (max-width: 899px) {
   .js .approach { min-height: 0; }
@@ -84,7 +83,6 @@ h1, h2, .t-display, .t-h2 { line-height: 1.04; letter-spacing: -.035em; }
   .process-step:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
   .process-step:last-child { grid-column: 1 / -1; }
   .process-step p { font-size: .85rem; }
-  .contact-cta { font-size: clamp(2.2rem,8vw,3rem); line-height: 1.08; }
 }
 @media (max-width: 350px) { .work-grid { grid-template-columns: 1fr; } }
 @media (max-width: 699px) and (prefers-reduced-motion: reduce) { .js .room-hero { height: auto; } }

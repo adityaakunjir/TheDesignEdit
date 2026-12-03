@@ -4,13 +4,42 @@ export function initNav() {
   const drawer = document.getElementById('mobile-drawer');
   if (!nav) return;
 
+  const room = document.querySelector('.room-hero');
+  let lastY = window.scrollY;
   const onScroll = () => {
-    const room = document.querySelector('.room-hero');
-    const overRoom = room && room.getBoundingClientRect().bottom > nav.getBoundingClientRect().bottom;
+    const y = window.scrollY;
+    // Once the doorway has turned the room to paper, the header goes solid too.
+    const exit = room ? parseFloat(room.style.getPropertyValue('--exit')) || 0 : 0;
+    const overRoom = room && room.getBoundingClientRect().bottom > nav.offsetHeight && exit < 0.55;
     nav.classList.toggle('is-solid', !overRoom);
+    // Get out of the way while reading down the page; return on any scroll up.
+    // Never hide over the room, whose chapters rely on the header for orientation.
+    if (Math.abs(y - lastY) > 6) {
+      nav.classList.toggle('is-hidden', !overRoom && y > lastY && y > 400);
+      lastY = y;
+    }
   };
+  // Mobile dock CTA: appears once the room is behind you, steps aside when
+  // the contact band or footer (which carry the same actions) are on screen.
+  const dock = document.querySelector('.dock-cta');
+  if (dock && 'IntersectionObserver' in window) {
+    const ends = new Set();
+    const sync = () => {
+      const pastRoom = !room || room.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+      dock.classList.toggle('is-shown', pastRoom && ends.size === 0);
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? ends.add(e.target) : ends.delete(e.target)));
+      sync();
+    });
+    document.querySelectorAll('#contact, .site-footer').forEach((el) => io.observe(el));
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
+
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
   window.addEventListener('resize', onScroll, { passive: true });
 
   // Magnetic primary CTA (fine pointer + no reduced motion)

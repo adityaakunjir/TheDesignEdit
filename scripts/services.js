@@ -30,6 +30,25 @@ export function initServices() {
     loader.src = src;
   };
 
+  // Mobile accordion: each service carries its own picture, which opens under
+  // the row when tapped (CSS hides these on desktop, where the large figure
+  // beside the list does the job). Lazy, so closed rows cost nothing.
+  items.forEach((item) => {
+    const src = item.dataset.image;
+    if (!src || item.querySelector('.service-media')) return;
+    const media = document.createElement('div');
+    media.className = 'service-media';
+    const inner = document.createElement('div');
+    const pic = document.createElement('img');
+    pic.src = src.replace('-1600.', '-800.');
+    pic.alt = '';
+    pic.loading = 'lazy';
+    pic.width = 800; pic.height = 500;
+    inner.append(pic);
+    media.append(inner);
+    item.append(media);
+  });
+
   items.forEach((item) => {
     const btn = item.querySelector('.service-btn');
     if (!btn) return;

@@ -1,36 +1,46 @@
 .contact-band {
   background: var(--ox);
   color: var(--ox-ink);
-  padding-block: clamp(72px, 10vw, 148px);
+  padding-block: clamp(88px, 11vw, 168px);
 }
-
-.contact-band .label {
-  color: var(--ox-ink);
-  opacity: 0.82;
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  gap: clamp(40px, 6vw, 112px);
+  align-items: end;
 }
-
-.contact-cta {
-  display: inline-block;
-  margin-top: 20px;
+.contact-band .label { color: var(--ox-ink); opacity: .72; }
+.contact-title {
+  margin-top: 22px;
   font-family: var(--serif);
   font-weight: 300;
-  font-size: var(--t-display);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
-  color: var(--ox-ink);
-  border-bottom: 1px solid rgba(244, 242, 238, 0.35);
-  padding-bottom: 12px;
-  transition: border-color 0.35s var(--ease), opacity 0.35s var(--ease);
+  font-size: clamp(3rem, 7vw, 7.2rem);
+  line-height: .95;
+  letter-spacing: -.045em;
 }
+.contact-title em { font-style: italic; color: #e9c99a; }
+.contact-lead { margin-top: 28px; max-width: 44ch; font-size: 1.05rem; line-height: 1.6; color: rgba(244, 242, 238, .78); }
 
-.contact-cta:hover,
-.contact-cta:focus-visible {
-  border-bottom-color: var(--ox-ink);
-  opacity: 0.9;
+.contact-actions { display: grid; gap: 12px; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 0 26px; border-radius: 999px;
+  font-size: .95rem; letter-spacing: .01em;
+  transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
 }
+.btn:active { transform: scale(.98); }
+.btn-paper { background: var(--paper); color: var(--ox); }
+.btn-paper:hover, .btn-paper:focus-visible { background: #fff; }
+.btn-line { color: var(--ox-ink); box-shadow: inset 0 0 0 1px rgba(244, 242, 238, .4); }
+.btn-line:hover, .btn-line:focus-visible { box-shadow: inset 0 0 0 1px var(--ox-ink); }
+.btn-arrow { font-size: 1.1rem; transition: transform .35s var(--ease); }
+.btn:hover .btn-arrow { transform: translate(3px, -3px); }
+.contact-band .btn:focus-visible { outline: 2px solid var(--ox-ink); outline-offset: 3px; }
+.contact-where { margin-top: 10px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 242, 238, .6); }
 
-.contact-cta:focus-visible {
-  outline-color: var(--ox-ink);
+@media (max-width: 899px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .btn { min-height: 56px; }
 }
 
 .site-footer {

@@ -1,0 +1,75 @@
+/* Motion + atmosphere system. Loaded last.
+   Hidden states only exist under html.motion-ready (set by scripts/motion.js),
+   so content is always visible without JS or if the script fails. */
+
+:root {
+  --ease-room: cubic-bezier(.16, 1, .3, 1);
+  --d-1: .6s;
+  --d-2: 1s;
+  --d-3: 1.4s;
+  --night-warm: #2f211c;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Plaster grain: one static tile on the paper canvas ---------- */
+body {
+  background-image: var(--grain);
+}
+
+/* ---------- Lift ---------- */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--d-2) var(--ease-room), transform var(--d-2) var(--ease-room);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.motion-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Focus pull: per-word line mask + un-blur ---------- */
+[data-split] .w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: .12em;
+  vertical-align: top;
+}
+[data-split] .wi { display: inline-block; }
+.motion-ready [data-split] .wi {
+  transform: translateY(108%);
+  filter: blur(6px);
+  opacity: 0;
+  transition:
+    transform var(--d-2) var(--ease-room),
+    filter var(--d-2) var(--ease-room),
+    opacity var(--d-1) var(--ease-room);
+  transition-delay: calc(var(--w, 0) * 42ms);
+}
+.motion-ready [data-split].is-in .wi { transform: none; filter: blur(0); opacity: 1; }
+
+/* ---------- Mask wipe for images ---------- */
+.motion-ready [data-mask] {
+  clip-path: inset(14% 0 14% 0);
+  transition: clip-path var(--d-3) var(--ease-room);
+}
+.motion-ready [data-mask] img { scale: 1.12; transition: scale 1.8s var(--ease-room); }
+.motion-ready [data-mask].is-in { clip-path: inset(0); }
+.motion-ready [data-mask].is-in img { scale: 1; }
+
+/* ---------- Light bleed: the dark Process room fades in and out of paper
+   instead of starting on a hard edge, the way light changes between rooms. */
+.process {
+  --bleed: min(16vh, 150px);
+  background: linear-gradient(180deg,
+    var(--paper) 0,
+    var(--night-warm) var(--bleed),
+    var(--night-warm) calc(100% - var(--bleed)),
+    var(--paper) 100%);
+  padding-block: calc(var(--bay) + var(--bleed) * .6);
+}
+@media (max-width: 899px) { .process { --bleed: min(12vh, 96px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-split] .wi,
+  .motion-ready [data-mask],
+  .motion-ready [data-mask] img { opacity: 1; transform: none; filter: none; clip-path: none; scale: 1; transition: none; }
+}

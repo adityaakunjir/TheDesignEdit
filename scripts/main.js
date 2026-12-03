@@ -1,8 +1,19 @@
-import { initReveal } from './reveal.js';
+import { initMotion } from './motion.js';
+import { initProcess } from './process.js';
+import { initDusk } from './dusk.js';
 import { initNav } from './nav.js';
 import { initWork } from './work.js';
 import { initServices } from './services.js';
 import { initStudio } from './studio.js?v=atelier10';
+
+// 3D room: its own code-split chunk (tree-shaken three + loader), requested
+// immediately so it downloads in parallel with the poster.
+const roomCanvas = document.getElementById('roomCanvas');
+if (roomCanvas) {
+  import('./room-scene.js')
+    .then(({ startRoomScene }) => startRoomScene(roomCanvas))
+    .catch((err) => console.warn('3D room unavailable; keeping poster', err));
+}
 
 function initLenis(reduced) {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -37,14 +48,21 @@ function initHeroChapters(reduced) {
   const bar = document.querySelector('.room-meter-bar i');
   if (!hero || !chapters.length || reduced) return;
 
+  // The last stretch of the hero is the "doorway": chapters are done and the
+  // room brightens into the paper page. --exit (0→1) drives the CSS overlay;
+  // room-scene.js reads the same split from data-exit.
+  const EXIT = parseFloat(hero.dataset.exit) || 0.8;
   const update = () => {
     const rect = hero.getBoundingClientRect();
     const max = Math.max(1, hero.offsetHeight - window.innerHeight);
     const p = Math.min(1, Math.max(0, -rect.top / max));
-    const idx = Math.min(chapters.length - 1, Math.floor(p * chapters.length));
+    const q = Math.min(1, p / EXIT);
+    const exit = Math.min(1, Math.max(0, (p - EXIT) / (1 - EXIT)));
+    hero.style.setProperty('--exit', exit.toFixed(4));
+    const idx = Math.min(chapters.length - 1, Math.floor(q * chapters.length));
     chapters.forEach((c, i) => c.classList.toggle('is-active', i === idx));
     if (num) num.textContent = String(idx + 1).padStart(2, '0');
-    if (bar) bar.style.transform = `scaleX(${Math.max(0.25, p).toFixed(3)})`;
+    if (bar) bar.style.transform = `scaleX(${Math.max(0.25, q).toFixed(3)})`;
   };
   update();
   window.addEventListener('scroll', update, { passive: true });
@@ -56,10 +74,12 @@ function boot() {
     window.gsap.registerPlugin(window.ScrollTrigger);
   }
 
-  initReveal();
+  initMotion();
   initHeroChapters(reduced);
   initNav();
   initServices();
+  initProcess();
+  initDusk();
   initWork();
   initStudio();
   initLenis(reduced);

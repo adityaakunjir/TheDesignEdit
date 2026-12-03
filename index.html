@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/layout.css">
-  <link rel="stylesheet" href="styles/sections/nav.css">
+  <link rel="stylesheet" href="styles/sections/nav.css?v=nav2">
   <link rel="stylesheet" href="styles/sections/hero.css?v=editorial3">
   <link rel="stylesheet" href="styles/sections/statement.css">
   <link rel="stylesheet" href="styles/sections/approach.css?v=editorial4">
@@ -55,20 +55,20 @@
   <link rel="stylesheet" href="styles/sections/contact.css">
   <link rel="stylesheet" href="styles/refinement.css?v=atelier10">
   <link rel="stylesheet" href="styles/atelier.css?v=atelier10">
-  <script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('js-safe'),2500)</script>
-  <script type="importmap">{"imports":{"three":"./vendor/three-shim.js"}}</script>
+  <link rel="stylesheet" href="styles/experience.css?v=x5">
+  <link rel="stylesheet" href="styles/motion.css?v=m2">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="room/room-loader.js?v=mobile-all1" defer></script>
-  <script type="module" src="scripts/main.js?v=atelier10"></script>
+  <script type="module" src="scripts/main.js?v=dusk1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
     <a class="wordmark" href="#home" aria-label="The Design Edit home">
-      <img src="assets/brand/the-design-edit-logo-web.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="1200" height="408">
+      <img src="assets/brand/logo-nav.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="296" height="96">
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a class="link-wipe" href="#work">Projects</a>
@@ -92,7 +92,7 @@
 
   <main id="main">
     <!-- 2. Room hero (the one dark moment) -->
-    <section class="room-hero" id="home" aria-label="Interactive interior room study">
+    <section class="room-hero" id="home" aria-label="Interactive interior room study" data-exit="0.8">
       <div class="room-sticky">
         <picture>
           <source type="image/avif" srcset="assets/client/room-poster-800.avif?v=20261203-detail2 800w, assets/client/room-poster.avif?v=20261203-detail2 1600w" sizes="100vw">
@@ -100,6 +100,7 @@
         </picture>
         <canvas class="room-canvas" id="roomCanvas" aria-hidden="true"></canvas>
         <div class="room-scrim" aria-hidden="true"></div>
+        <div class="room-exit" aria-hidden="true"><i></i></div>
         <div class="room-inner">
           <div class="room-meta">
             <span class="label">Interactive room study</span>
@@ -139,21 +140,8 @@
     <!-- 3. Statement -->
     <section class="wrap bay statement" aria-labelledby="statement-label">
       <span class="label" id="statement-label" data-reveal>Our belief</span>
-      <p class="statement-copy" data-reveal style="--i:1">A room is never simply decorated. It is <em>edited</em> around the way you move, gather, work and live.</p>
-      <div class="statement-stats">
-        <div class="statement-stat" data-reveal style="--i:1">
-          <strong>9 years</strong>
-              <span>Experience in the studio profile</span>
-        </div>
-        <div class="statement-stat" data-reveal style="--i:2">
-          <strong>One studio</strong>
-          <span>From planning to execution</span>
-        </div>
-        <div class="statement-stat" data-reveal style="--i:3">
-          <strong>Pune</strong>
-              <span>Based in Maharashtra</span>
-        </div>
-      </div>
+      <p class="statement-copy" data-split>A room is never simply decorated. It is <em>edited</em> around the way you move, gather, work and live.</p>
+      <p class="statement-proof" data-reveal style="--i:2">Est. 2017 · Pune · Homes, hospitality &amp; workplaces</p>
     </section>
 
     <!-- 4. Approach -->
@@ -161,7 +149,7 @@
       <div class="approach-sticky">
         <div class="approach-steps">
           <span class="label" id="approach-label">Our approach</span>
-          <h2 class="approach-heading">A thoughtful way<br>to <em>make a home.</em></h2>
+          <h2 class="approach-heading" data-split>A thoughtful way<br>to <em>make a home.</em></h2>
           <article class="approach-step">
             <span class="label label--muted">01 · Observe</span>
             <h3>It starts with you.</h3>
@@ -179,7 +167,7 @@
           </article>
         </div>
         <div class="approach-stage" data-reveal>
-          <div class="approach-back">
+          <div class="approach-back" data-mask>
             <picture>
 
               <img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 90vw, 42vw" alt="Layered luxury living interior" width="1600" height="900" loading="lazy">
@@ -194,7 +182,7 @@
       <header class="work-head">
         <div>
           <span class="label" data-reveal>Selected work</span>
-          <h2 id="work-heading" data-reveal style="--i:1">Spaces with a<br>point of view.</h2>
+          <h2 id="work-heading" data-split>Spaces with a<br>point of view.</h2>
         </div>
         <p data-reveal style="--i:2">A selection of interiors from the studio’s portfolio.</p>
       </header>
@@ -254,17 +242,22 @@
           </div>
         </article>
       </div>
+      <div class="work-status" aria-hidden="true">
+        <span class="work-count"><b>01</b> / 04</span>
+        <span class="work-progress"><i></i></span>
+        <span class="work-hint">Swipe</span>
+      </div>
     </section>
 
     <!-- 6. Services -->
     <section class="wrap bay services" id="services" aria-labelledby="services-heading">
       <div class="services-grid">
-        <figure class="services-visual" data-moment="picture-develops">
+        <figure class="services-visual" data-moment="picture-develops" data-mask>
           <img src="assets/client/source/scene-1-1600.webp" srcset="assets/client/source/scene-1-800.webp 800w, assets/client/source/scene-1-1600.webp 1600w" sizes="(max-width:899px) 100vw, 44vw" alt="Client-supplied interior visualisation" width="1600" height="900" loading="lazy" data-service-image>
         </figure>
         <div class="services-copy">
           <span class="label" data-reveal>Services</span>
-          <h2 id="services-heading" data-reveal style="--i:1">One vision.<br>Every decision.</h2>
+          <h2 id="services-heading" data-split>One vision.<br>Every decision.</h2>
           <p class="services-lead" data-reveal style="--i:2">The interior stays coherent because planning, visualisation, material direction and execution remain connected.</p>
           <ol class="services-list">
             <li class="service-item is-active" data-image="assets/client/source/scene-1-1600.webp">
@@ -301,9 +294,10 @@
       <div class="wrap">
         <header class="process-head">
           <span class="label" data-reveal>Process</span>
-          <h2 id="process-heading" data-reveal style="--i:1">Clear from concept<br>to completion.</h2>
+          <h2 id="process-heading" data-split>Clear from concept<br>to completion.</h2>
         </header>
         <div class="process-track">
+          <span class="process-rail" aria-hidden="true"><i></i></span>
           <article class="process-step" data-reveal>
             <span class="label">01 · Listen</span>
             <p>Your routines, priorities and the realities of the site.</p>
@@ -331,25 +325,27 @@
     <!-- 8. Studio -->
     <section class="wrap bay studio" id="studio" aria-labelledby="studio-heading">
       <div class="studio-grid">
-        <div class="studio-portrait" data-reveal>
+        <div class="studio-portrait" data-mask>
           <picture>
 
             <img src="assets/client/source/founder-1600.webp" srcset="assets/client/source/founder-800.webp 800w, assets/client/source/founder-1600.webp 1600w" sizes="(max-width:899px) 100vw, 38vw" alt="Seema B. Jagtap, Founder of The Design Edit" width="1200" height="1500" loading="lazy" data-studio-img>
           </picture>
         </div>
         <div class="studio-copy">
-          <span class="label" data-reveal>The studio</span>
-          <h2 id="studio-heading" data-reveal style="--i:1">Seema B.<br>Jagtap</h2>
-          <p class="studio-role" data-reveal style="--i:2">Founder</p>
+          <header class="studio-head">
+            <span class="label" data-reveal>The studio</span>
+            <h2 id="studio-heading" data-split>Seema B.<br>Jagtap</h2>
+            <p class="studio-role" data-reveal style="--i:2">Founder &amp; Principal</p>
+          </header>
           <p class="studio-bio" data-reveal style="--i:3">The Design Edit is built on the belief that great spaces are thoughtfully curated, not simply decorated. From the first concept to the final detail, our end-to-end approach brings together design, materials, furniture, lighting and execution under one vision.</p>
           <dl class="studio-meta" data-reveal style="--i:4">
             <div>
-              <dt>Founder</dt>
-              <dd>Seema B. Jagtap</dd>
+              <dt>Established</dt>
+              <dd>2017</dd>
             </div>
             <div>
               <dt>Practice</dt>
-              <dd>9 years in the studio profile</dd>
+              <dd>9 years</dd>
             </div>
             <div>
               <dt>Based in</dt>
@@ -366,20 +362,41 @@
   </main>
 
   <!-- 9. Contact (the one accent block) + Footer -->
-  <section class="contact-band" id="contact" aria-labelledby="contact-label">
-    <div class="wrap">
-      <span class="label" id="contact-label">Begin a project</span>
-      <div>
-        <a class="contact-cta" href="https://wa.me/919881120622" target="_blank" rel="noopener noreferrer">Let’s edit it together.</a>
+  <section class="contact-band dusk" id="contact" aria-labelledby="contact-label">
+    <div class="dusk-media" aria-hidden="true">
+      <img src="assets/client/source/cafe-1600.webp" srcset="assets/client/source/cafe-800.webp 800w, assets/client/source/cafe-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async">
+      <i class="dusk-shade"></i><i class="dusk-lamps"></i>
+    </div>
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <span class="label" id="contact-label">Begin a project</span>
+        <h2 class="contact-title" data-split>Let’s edit it <em>together.</em></h2>
+        <p class="contact-lead">Share your floor plan, a few photos and how you want to live there. We’ll take it from the first sketch to the final cushion.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-paper" href="https://wa.me/919881120622" target="_blank" rel="noopener noreferrer">
+          <span>Message on WhatsApp</span><span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-line" href="tel:+919881120622">
+          <span>Call +91 98811 20622</span>
+        </a>
+        <p class="contact-where">Studio · Mukund Nagar, Swargate, Pune</p>
       </div>
     </div>
   </section>
+
+  <a class="dock-cta" href="https://wa.me/919881120622" target="_blank" rel="noopener noreferrer">
+    <span class="dock-dot" aria-hidden="true"></span>
+    <span>Begin a project</span>
+    <span class="dock-sub">WhatsApp</span>
+    <span class="dock-arrow" aria-hidden="true">↗</span>
+  </a>
 
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-logo">
-          <img src="assets/brand/the-design-edit-logo-web.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="1200" height="408" loading="lazy">
+          <img src="assets/brand/logo-nav.webp" alt="The Design Edit — From Spaces to Homes, Beautifully Edited." width="296" height="96" loading="lazy">
         </div>
         <div class="footer-col">
           <span class="label">Studio</span>

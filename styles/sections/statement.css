@@ -1,7 +1,3 @@
-.statement {
-  border-bottom: 1px solid var(--line);
-}
-
 .statement-copy {
   max-width: 24ch;
   font-family: var(--serif);

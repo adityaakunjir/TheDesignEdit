@@ -3,14 +3,15 @@ import fs from 'fs';
 import path from 'path';
 
 function copyRuntimeAssets() {
+  // Only what the page fetches by literal path (classic <script>s, preloads,
+  // og:image, the room model). Everything in <img>/<link>/CSS is hashed by Vite.
   const dirs = [
     'vendor',
-    'room',
     'assets/room',
-    'assets/brand',
-    'assets/client',
+    'assets/client/source',
     'assets/fonts',
   ];
+  const keep = /[\\/](vendor|room|fonts)[\\/]|[\\/]source[\\/][^\\/]+-(800|1600)\.(webp|avif)$|[\\/]source$/;
   const files = ['favicon.svg', 'share.jpg', 'robots.txt', 'sitemap.xml'];
 
   return {
@@ -21,7 +22,13 @@ function copyRuntimeAssets() {
       for (const d of dirs) {
         const src = path.join(root, d);
         if (fs.existsSync(src)) {
-          fs.cpSync(src, path.join(dist, d), { recursive: true });
+          fs.cpSync(src, path.join(dist, d), {
+            recursive: true,
+            // three.js is bundled by Vite now; the room's source .glb files are build inputs.
+            filter: (f) =>
+              (f === src || keep.test(f)) &&
+              !/three(\.min|-shim)\.js$|[\\/](loaders|utils)([\\/]|$)|the-design-edit-room.*\.glb$/.test(f),
+          });
         }
       }
       for (const f of files) {

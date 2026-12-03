@@ -1,8 +1,9 @@
-import { GLTFLoader } from '../vendor/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 export function startRoomScene(canvas) {
-  const THREE = window.THREE;
-  if (!THREE || !canvas) return;
+  if (!canvas) return;
 
   const mobile = window.matchMedia('(max-width: 699px)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,42 +72,60 @@ export function startRoomScene(canvas) {
   const roomGroup = new THREE.Group();
   scene.add(roomGroup);
 
-  // Load GLB while keeping the poster visible until the real room is ready
-  const loader = new GLTFLoader();
+  // room.glb is built by tools/compress-room.mjs: meshopt, ~22 merged meshes,
+  // grouped into "Cast" (furniture) and "NoCast" (walls, floor, ceiling…).
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   // Keep angled surfaces (floor, rug, walls) crisp — vital at the wide mobile FOV.
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const prepare = (root) => {
+    const noCast = root.getObjectByName('NoCast');
+    root.traverse((obj) => {
+      if (!obj.isMesh) return;
+      let p = obj; while (p && p !== noCast) p = p.parent;
+      obj.castShadow = !p;
+      obj.receiveShadow = true;
+      const m = obj.material;
+      if (!m) return;
+      m.envMapIntensity = 0.45;
+      for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap]) {
+        if (t) t.anisotropy = Math.min(8, maxAniso);
+      }
+    });
+  };
+  const dispose = (root) => root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.geometry.dispose();
+    const m = o.material;
+    for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) m[k]?.dispose();
+    m.dispose();
+  });
+  let shown = 0;
+  const show = async (gltf, level) => {
+    if (level <= shown) return;
+    prepare(gltf.scene);
+    // Compile shaders off the critical frame so the swap doesn't stall scrolling.
+    if (renderer.compileAsync) await renderer.compileAsync(gltf.scene, camera, scene).catch(() => {});
+    if (level <= shown) return;
+    const old = [...roomGroup.children];
+    roomGroup.add(gltf.scene);
+    old.forEach((o) => { roomGroup.remove(o); dispose(o); });
+    shown = level;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.render(scene, camera);
+    canvas.classList.add('is-live');
+    wake();
+  };
   // Flaky mobile links drop big requests; retry twice with backoff.
-  let attempts = 0;
-  const loadRoom = () => loader.load(
-    'assets/room/the-design-edit-room-v2.glb',
-    (gltf) => {
-      // Hide FrontReturn so wide camera orbits inside the room are never occluded
-      gltf.scene.traverse((obj) => {
-        if (obj.name === 'FrontReturn') obj.visible = false;
-        if (obj.isMesh) {
-          obj.castShadow = !/Wall|Ceiling|Floor|Reed|Cord|Leaf_branch/.test(obj.name);
-          obj.receiveShadow = true;
-          const m = obj.material;
-          if (m) {
-            m.envMapIntensity = 0.45;
-            for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap]) {
-              if (t) { t.anisotropy = Math.min(8, maxAniso); t.needsUpdate = true; }
-            }
-          }
-        }
-      });
-      roomGroup.add(gltf.scene);
-      renderer.shadowMap.needsUpdate = true;
-      renderer.render(scene, camera);
-      canvas.classList.add('is-live');
-    },
+  const fetchRoom = (url, level, tries = 0) => loader.load(
+    url,
+    (gltf) => show(gltf, level),
     undefined,
     (err) => {
-      if (++attempts <= 2) return setTimeout(loadRoom, 1500 * attempts);
-      console.warn('GLB room failed to load; keeping poster fallback', err);
+      if (tries < 2) return setTimeout(() => fetchRoom(url, level, tries + 1), 1500 * (tries + 1));
+      console.warn('Room model failed to load:', url, err);
     }
   );
-  loadRoom();
+  fetchRoom('assets/room/room.glb', 1);
 
   // 4-chapter architectural camera path (Y-up Three.js coordinates)
   const keyframes = [
@@ -117,6 +136,7 @@ export function startRoomScene(canvas) {
   ];
 
   const hero = document.querySelector('.room-hero');
+  const EXIT = parseFloat(hero?.dataset.exit) || 0.8;
   let targetProgress = 0;
   let curProgress = 0;
   let targetMouseX = 0;
@@ -199,7 +219,21 @@ export function startRoomScene(canvas) {
     curMouseX += (targetMouseX - curMouseX) * 0.06;
     curMouseY += (targetMouseY - curMouseY) * 0.06;
 
-    samplePath(curProgress, pos, look);
+    // Chapters use the first EXIT share of the scroll; the rest walks the
+    // camera forward into the light (exposure blooms while the page's paper
+    // overlay fades up — see .room-exit in styles/doorway.css).
+    const t = Math.min(1, curProgress / EXIT);
+    const exit = Math.min(1, Math.max(0, (curProgress - EXIT) / (1 - EXIT)));
+    samplePath(t, pos, look);
+    if (exit > 0) {
+      const ease = exit * exit;
+      const dx = look[0] - pos[0], dy = look[1] - pos[1], dz = look[2] - pos[2];
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const push = ease * 2.1;
+      pos[0] += (dx / len) * push; pos[1] += (dy / len) * push + ease * 0.35; pos[2] += (dz / len) * push;
+      look[1] += ease * 0.5;
+    }
+    renderer.toneMappingExposure = 1.05 + exit * exit * 2.4;
 
     camera.position.set(
       pos[0] + curMouseX * 0.22,
