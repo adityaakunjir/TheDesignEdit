@@ -383,3 +383,24 @@
 
 /* Responsive image wrapper added by tools/apply-ladder.py: layout-neutral. */
 .pic { display: contents; }
+
+/* ===== QA (phase 9): touch legibility + target sizes ===== */
+.nav .wordmark { min-height: 44px; }
+@media (max-width: 899px) {
+  .room-chapter p { font-size: 1rem; line-height: 1.5; }
+  .site-footer .footer-col, .site-footer .footer-col p { font-size: 1rem; }
+  .site-footer .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 899px) {
+  /* One row layout for all touch widths (the legacy grid only covered ≤699). */
+  .services .service-btn { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: left; align-items: center; }
+  .services .service-btn strong { grid-column: 1; max-width: none; }
+  .services .service-btn span { grid-column: 1; margin: 0; text-align: left; }
+  .services .service-btn::after { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  /* Tablet: keep the cover portrait to one screen. */
+  .studio .studio-portrait { aspect-ratio: auto; height: min(82svh, 860px); }
+  .studio .studio-portrait img { object-position: center 20%; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .dock-cta { max-width: 520px; margin-inline: auto; } }
