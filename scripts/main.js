@@ -1,6 +1,7 @@
 import { initMotion } from './motion.js';
 import { initProcess } from './process.js';
 import { initDusk } from './dusk.js';
+import { initLights, initHighlight } from './lights.js';
 import { initNav } from './nav.js';
 import { initWork } from './work.js';
 import { initServices } from './services.js';
@@ -80,6 +81,8 @@ function boot() {
   initServices();
   initProcess();
   initDusk();
+  initLights();
+  initHighlight();
   initWork();
   initStudio();
   initLenis(reduced);

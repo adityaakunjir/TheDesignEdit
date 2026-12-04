@@ -55,13 +55,13 @@
   <link rel="stylesheet" href="styles/sections/contact.css">
   <link rel="stylesheet" href="styles/refinement.css?v=atelier10">
   <link rel="stylesheet" href="styles/atelier.css?v=atelier10">
-  <link rel="stylesheet" href="styles/experience.css?v=x5">
+  <link rel="stylesheet" href="styles/experience.css?v=x7">
   <link rel="stylesheet" href="styles/motion.css?v=m2">
   <script>document.documentElement.classList.add('js')</script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script type="module" src="scripts/main.js?v=dusk1"></script>
+  <script type="module" src="scripts/main.js?v=lights2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -145,11 +145,26 @@
     </section>
 
     <!-- 4. Approach -->
-    <section class="wrap approach" id="approach" aria-labelledby="approach-label">
-      <div class="approach-sticky">
+    <section class="wrap approach" id="approach" aria-labelledby="approach-label" data-approach>
+      <header class="approach-head">
+        <span class="label" id="approach-label" data-reveal>Our approach</span>
+        <h2 class="approach-heading" data-split>A thoughtful way<br>to <em>make a home.</em></h2>
+      </header>
+      <div class="approach-body">
+        <div class="approach-stage">
+          <figure class="light-frame" data-mask>
+            <div class="light-inner">
+            <div class="light-layer l-day"><img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 100vw, 44vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="light-layer l-morning"><img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 100vw, 44vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+            <div class="light-layer l-evening"><img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 100vw, 44vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+              <i class="light-glow" aria-hidden="true"></i>
+            </div>
+            <figcaption class="light-time" aria-hidden="true"><span>07:40 · Morning light</span><span>13:10 · Composed</span><span>19:30 · Evening</span></figcaption>
+          </figure>
+          <p class="sr-only">One living room seen through the day: morning, afternoon and evening light.</p>
+        </div>
         <div class="approach-steps">
-          <span class="label" id="approach-label">Our approach</span>
-          <h2 class="approach-heading" data-split>A thoughtful way<br>to <em>make a home.</em></h2>
+          <i class="approach-rule" aria-hidden="true"><b></b></i>
           <article class="approach-step">
             <span class="label label--muted">01 · Observe</span>
             <h3>It starts with you.</h3>
@@ -165,14 +180,6 @@
             <h3>From vision to life.</h3>
             <p>One design vision guides detailing, coordination and final placement.</p>
           </article>
-        </div>
-        <div class="approach-stage" data-reveal>
-          <div class="approach-back" data-mask>
-            <picture>
-
-              <img src="assets/client/source/living-1600.webp" srcset="assets/client/source/living-800.webp 800w, assets/client/source/living-1600.webp 1600w" sizes="(max-width:899px) 90vw, 42vw" alt="Layered luxury living interior" width="1600" height="900" loading="lazy">
-            </picture>
-          </div>
         </div>
       </div>
     </section>
@@ -262,25 +269,25 @@
           <ol class="services-list">
             <li class="service-item is-active" data-image="assets/client/source/scene-1-1600.webp">
               <button class="service-btn" type="button" aria-pressed="true">
-                <strong>Space planning</strong>
+                <strong><i class="swatch swatch--plaster" aria-hidden="true"></i>Space planning</strong>
                 <span>Movement, proportion and furniture</span>
               </button>
             </li>
             <li class="service-item" data-image="assets/client/source/dining-1600.webp">
               <button class="service-btn" type="button" aria-pressed="false">
-                <strong>2D + 3D visualisation</strong>
+                <strong><i class="swatch swatch--oak" aria-hidden="true"></i>2D + 3D visualisation</strong>
                 <span>See the room before execution</span>
               </button>
             </li>
             <li class="service-item" data-image="assets/client/source/cafe-1600.webp">
               <button class="service-btn" type="button" aria-pressed="false">
-                <strong>Material direction</strong>
+                <strong><i class="swatch swatch--brass" aria-hidden="true"></i>Material direction</strong>
                 <span>Finishes, furniture and lighting</span>
               </button>
             </li>
             <li class="service-item" data-image="assets/client/source/gym-1600.webp">
               <button class="service-btn" type="button" aria-pressed="false">
-                <strong>Project execution</strong>
+                <strong><i class="swatch swatch--oxblood" aria-hidden="true"></i>Project execution</strong>
                 <span>Coordination through final placement</span>
               </button>
             </li>
@@ -352,12 +359,13 @@
               <dd>Pune, India</dd>
             </div>
           </dl>
-          <blockquote class="studio-quote" data-reveal style="--i:5">
-            <p>“The entire process felt smooth and personal, and the final space is even better than we imagined.”</p>
-            <cite>Mr. Yogesh Bhosale · Client</cite>
-          </blockquote>
+
         </div>
       </div>
+      <blockquote class="studio-quote" data-highlight>
+            <p>The entire process felt smooth and personal, and the final space is even better than we imagined.</p>
+            <cite>Mr. Yogesh Bhosale · Client</cite>
+          </blockquote>
     </section>
   </main>
 

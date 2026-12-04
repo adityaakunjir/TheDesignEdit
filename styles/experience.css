@@ -247,3 +247,136 @@
 @media (prefers-reduced-motion: reduce) {
   .dusk-media img { transform: none; will-change: auto; }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ===== Approach: "Three lights" (scripts/lights.js sets --a 0→2, data-light) =====
+   One room, relit through the day as each step is read: morning (cool, soft),
+   composed (true colour), evening (warm, lamps on). Three graded copies of a
+   single image, cross-faded by opacity only. */
+.approach { --a: 1; padding-block: var(--bay); }
+.approach .approach-heading { margin: 22px 0 0; max-width: 13ch; }
+@media (min-width: 900px) {
+  .approach { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(48px, 7vw, 120px); align-items: start; }
+  .approach-head { grid-column: 1; grid-row: 1; }
+  .approach-body { display: contents; }
+}
+.approach-body .approach-stage {
+  grid-column: 2; grid-row: 1 / span 2; position: sticky; top: max(96px, calc(50svh - min(35svh, 340px)));
+  max-width: none; width: 100%; padding: 0; background: none; justify-self: stretch; align-self: start;
+}
+.approach-body .approach-steps { grid-column: 1; grid-row: 2; position: relative; padding: 4svh 0 6svh 34px; gap: 0; }
+.approach-body .approach-step {
+  min-height: 40svh; align-content: center; border-top: 0; padding-block: 0;
+  transition: opacity .7s var(--ease-room);
+}
+.approach-body .approach-step::before { display: none; }
+.approach-body .approach-step h3 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); line-height: 1.08; letter-spacing: -.02em; }
+.approach-body .approach-step p { font-size: 1rem; max-width: 34ch; }
+.motion-ready .approach-body .approach-step:not(.is-reading) { opacity: .32; }
+.approach-rule { position: absolute; left: 0; top: 4svh; bottom: 6svh; width: 1px; background: var(--line); }
+.approach-rule b { position: absolute; inset: 0; background: var(--brass); transform-origin: top; transform: scaleY(calc(.08 + var(--a) / 2 * .92)); }
+
+.light-frame { position: relative; margin: 0; height: min(70svh, 680px); overflow: hidden; background: #ded5ca; }
+.light-inner { position: absolute; inset: 0; transform: scale(calc(1.08 - var(--a) * .03)); transform-origin: 60% 50%; }
+.light-layer { position: absolute; inset: 0; }
+.light-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.l-morning { opacity: clamp(0, 1 - var(--a), 1); }
+.l-morning img { filter: saturate(.55) brightness(1.1) contrast(.9) hue-rotate(-10deg); }
+.l-morning::after {
+  content: ''; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(155deg, rgba(206, 224, 240, .55), rgba(206, 224, 240, 0) 62%);
+}
+.l-evening { opacity: clamp(0, var(--a) - 1, 1); }
+.l-evening img { filter: sepia(.55) saturate(1.6) brightness(.5) contrast(1.18); }
+.l-evening::after { content: ''; position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(180deg, rgba(120, 60, 20, .1), rgba(255, 150, 70, .16)); }
+.light-glow {
+  position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none;
+  opacity: clamp(0, var(--a) - 1, 1);
+  background:
+    radial-gradient(14% 22% at 86% 34%, rgba(255, 196, 120, .75), transparent 70%),
+    radial-gradient(10% 16% at 32% 33%, rgba(255, 186, 110, .55), transparent 70%),
+    radial-gradient(34% 22% at 60% 6%, rgba(255, 176, 96, .45), transparent 70%),
+    radial-gradient(50% 30% at 66% 90%, rgba(255, 170, 90, .3), transparent 70%);
+}
+.light-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(20, 14, 12, .55), transparent 32%);
+}
+.light-time { position: absolute; z-index: 1; left: 22px; bottom: 18px; display: grid; color: #fff8ef; font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; }
+.light-time span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease-room), transform .6s var(--ease-room); }
+.approach:not([data-light]) .light-time span:nth-child(2),
+[data-light="0"] .light-time span:nth-child(1),
+[data-light="1"] .light-time span:nth-child(2),
+[data-light="2"] .light-time span:nth-child(3) { opacity: 1; transform: none; }
+
+@media (max-width: 899px) {
+  .approach-body { display: block; margin-top: 28px; }
+  /* The picture pins near the top; the steps scroll up beneath it. */
+  .approach-body .approach-stage { position: sticky; top: 0; z-index: 2; margin-inline: calc(var(--gut) * -1); width: auto; padding: 12px var(--gut) 0; background: var(--paper) var(--grain); }
+  .light-frame { height: 42svh; }
+  .approach-body .approach-steps { padding: 4svh 0 8svh 26px; }
+  .approach-rule { top: 4svh; bottom: 8svh; }
+  .approach-body .approach-step { min-height: 40svh; grid-template-columns: 1fr; }
+  .approach-body .approach-step .label { grid-row: auto; padding: 0 0 10px; }
+  .approach-body .approach-step p { grid-column: 1; }
+  .approach-body .approach-step h3 { font-size: 1.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach-body .approach-stage { position: static; }
+  .approach-body .approach-step { min-height: 0; padding-block: 22px; }
+  .light-inner { transform: none; }
+}
+
+/* ===== Services: desktop walks the list with the scroll (scripts/services.js) ===== */
+.swatch { display: inline-block; width: 9px; height: 9px; margin: 0 14px .18em 0; border-radius: 50%; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(22, 18, 15, .12); }
+.swatch--plaster { background: #e4dbcf; }
+.swatch--oak { background: #b48c5c; }
+.swatch--brass { background: var(--brass); }
+.swatch--oxblood { background: var(--ox); }
+.services-visual { position: relative; }
+.sv-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; scale: 1.05; transition: opacity .9s var(--ease-room), scale 1.6s var(--ease-room);
+}
+.sv-layer.is-on { opacity: 1; scale: 1; }
+.service-item { position: relative; }
+@media (min-width: 900px) {
+  .services.is-driven { height: calc(100svh + 4 * 42svh); padding-block: 0; }
+  .services.is-driven .services-grid { position: sticky; top: 0; height: 100svh; align-items: center; padding-top: 56px; }
+  .services.is-driven .services-visual { position: relative; top: auto; aspect-ratio: 4 / 4.4; max-width: 520px; }
+  .services.is-driven .service-item.is-active::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; z-index: 1;
+    background: var(--brass); transform-origin: left; transform: scaleX(var(--sf, 0));
+  }
+  .services.is-driven .service-btn { transition: color .5s var(--ease-room), opacity .5s var(--ease-room); }
+  .services.is-driven .service-item:not(.is-active) .service-btn { opacity: .5; }
+}
+
+/* ===== Studio: founder's corner + the client's words ===== */
+@media (min-width: 900px) {
+  .studio .studio-portrait {
+    padding: 14px; overflow: visible; background: linear-gradient(160deg, #d9c4a6, #b8976d);
+    border-radius: 999px 999px 6px 6px / 260px 260px 6px 6px; aspect-ratio: 4 / 5;
+  }
+  .studio .studio-portrait picture { display: block; height: 100%; overflow: hidden; border-radius: 999px 999px 2px 2px / 246px 246px 2px 2px; }
+}
+.studio .studio-quote {
+  grid-column: 1 / -1; margin: clamp(96px, 12vw, 180px) 0 0; padding: 0; border: 0; position: relative;
+}
+.studio .studio-quote::before {
+  content: '“'; display: block; height: .5em; margin-bottom: .18em;
+  font-family: var(--serif); font-size: clamp(5rem, 9vw, 9rem); line-height: 1; color: var(--brass);
+}
+.studio .studio-quote p {
+  max-width: 24ch; font-size: clamp(2rem, 4.4vw, 4.6rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 300;
+}
+.hw { color: rgba(22, 18, 15, .2); transition: color .5s var(--ease-room); }
+.hw.is-on { color: var(--ink); }
+.studio .studio-quote cite { display: flex; align-items: center; gap: 16px; margin-top: clamp(28px, 3vw, 44px); }
+.studio .studio-quote cite::before { content: ''; width: 40px; height: 1px; background: var(--brass); }
+@media (max-width: 899px) {
+  .studio .studio-quote { margin-top: 88px; }
+  .studio .studio-quote p { font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.12; }
+}
+@media (prefers-reduced-motion: reduce) { .hw { transition: none; } .sv-layer { transition: none; } }

@@ -4,18 +4,6 @@ export function initStudio() {
 
   const { gsap } = window;
 
-  const approach = document.querySelector('.approach');
-  if (approach) {
-    const image = approach.querySelector('.approach-back img');
-    if (image) gsap.fromTo(image, { scale: 1.08, yPercent: -3 }, {
-      scale: 1, yPercent: 0, ease: 'none',
-      scrollTrigger: { trigger: approach, start: 'top 90%', end: 'center 45%', scrub: 0.6, invalidateOnRefresh: true }
-    });
-    approach.querySelectorAll('.approach-step').forEach(step => {
-      window.ScrollTrigger.create({ trigger: step, start: 'top 78%', end: 'bottom 38%', toggleClass: { targets: step, className: 'is-reading' } });
-    });
-  }
-
   // A short camera-like drift gives the portfolio the same sense of depth as
   // the opening room, without pinning the page or adding a second 3D scene.
   document.querySelectorAll('.work .figure-frame img').forEach((image) => {
