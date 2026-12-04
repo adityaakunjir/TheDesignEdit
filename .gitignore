@@ -3,3 +3,4 @@ dist/
 .vercel/
 artifacts/
 *.log
+assets/client/master/

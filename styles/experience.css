@@ -21,7 +21,7 @@
   .work .work-grid::-webkit-scrollbar { display: none; }
   .work .work-pair { display: contents; }
   .work .figure-card { flex: 0 0 84%; scroll-snap-align: start; margin: 0; }
-  .work .figure-card .figure-frame { aspect-ratio: 4 / 5; }
+  .work .work-grid .figure-card .figure-frame { aspect-ratio: 4 / 5; }
   /* Wider than the frame so the sideways parallax never shows an edge. */
   .work .figure-frame img { width: 118%; max-width: none; margin-left: -9%; }
   .work .figure-caption { display: block; padding-top: 16px; }
@@ -380,3 +380,6 @@
   .studio .studio-quote p { font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.12; }
 }
 @media (prefers-reduced-motion: reduce) { .hw { transition: none; } .sv-layer { transition: none; } }
+
+/* Responsive image wrapper added by tools/apply-ladder.py: layout-neutral. */
+.pic { display: contents; }

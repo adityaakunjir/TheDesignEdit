@@ -7,13 +7,19 @@ import { initWork } from './work.js';
 import { initServices } from './services.js';
 import { initStudio } from './studio.js?v=atelier10';
 
-// 3D room: its own code-split chunk (tree-shaken three + loader), requested
-// immediately so it downloads in parallel with the poster.
+// 3D room: its own code-split chunk (tree-shaken three + loader). On a good
+// connection it is requested at once, in parallel with the poster. On a slow or
+// data-saving one it waits for the page's load event, so the poster, type and
+// first screen get the bandwidth first; the room still arrives, just second.
 const roomCanvas = document.getElementById('roomCanvas');
 if (roomCanvas) {
-  import('./room-scene.js')
+  const net = navigator.connection;
+  const slow = !!net && (net.saveData || /(^|-)2g$|^3g$/.test(net.effectiveType || ''));
+  const start = () => import('./room-scene.js')
     .then(({ startRoomScene }) => startRoomScene(roomCanvas))
     .catch((err) => console.warn('3D room unavailable; keeping poster', err));
+  if (slow && document.readyState !== 'complete') window.addEventListener('load', start, { once: true });
+  else start();
 }
 
 function initLenis(reduced) {

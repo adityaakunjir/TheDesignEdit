@@ -11,7 +11,7 @@ function copyRuntimeAssets() {
     'assets/client/source',
     'assets/fonts',
   ];
-  const keep = /[\\/](vendor|room|fonts)[\\/]|[\\/]source[\\/][^\\/]+-(800|1600)\.(webp|avif)$|[\\/]source$/;
+  const keep = /[\\/](vendor|room|fonts)[\\/]|[\\/]source[\\/][^\\/]+-(480|800|1200|1600)\.(webp|avif)$|[\\/]source$/;
   const files = ['favicon.svg', 'share.jpg', 'robots.txt', 'sitemap.xml'];
 
   return {
